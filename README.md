@@ -67,7 +67,7 @@ flowchart TB
         direction LR
         Postgres[(" PostgreSQL")]
         SMTP[" SMTP (Gmail)"]
-        Gemini["🤖 Gemini AI API"]
+        Gemini[" Gemini AI API"]
     end
 
     %% Connections
