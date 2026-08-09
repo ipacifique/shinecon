@@ -54,7 +54,7 @@ SM Connect uses a custom **Liquid Glass Design System** featuring:
 flowchart TB
     subgraph ClientLayer["Client Layer (Frontend)"]
         direction LR
-        MemberApp["📱 Member App"]
+        MemberApp[" Member App"]
         AdminDash["💻 Admin Dashboard"]
     end
 
