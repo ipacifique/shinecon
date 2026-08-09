@@ -54,20 +54,20 @@ SM Connect uses a custom **Liquid Glass Design System** featuring:
 flowchart TB
     subgraph ClientLayer["Client Layer (Frontend)"]
         direction LR
-        MemberApp[" Member App"]
-        AdminDash[" Admin Dashboard"]
+        MemberApp["Member App"]
+        AdminDash["Admin Dashboard"]
     end
 
     subgraph BackendLayer["Backend Layer (Next.js)"]
-        APIRoutes[" API Routes"]
-        Prisma[" Prisma ORM"]
+        APIRoutes["API Routes"]
+        Prisma["Prisma ORM"]
     end
 
     subgraph DataLayer["Data & External Services"]
         direction LR
-        Postgres[(" PostgreSQL")]
-        SMTP[" SMTP (Gmail)"]
-        Gemini[" Gemini AI API"]
+        Postgres[("PostgreSQL")]
+        SMTP["SMTP (Gmail)"]
+        Gemini["Gemini AI API"]
     end
 
     %% Connections
