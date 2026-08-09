@@ -30,13 +30,16 @@ export default function MemberLayout({ children }) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 10);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+      document.documentElement.style.setProperty('--nav-scroll', `${window.scrollY}px`);
+    };
     const handleResize = () => {
       if (window.innerWidth > 1100 && mobileMenuOpen) {
         setMobileMenuOpen(false);
       }
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize);
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -58,6 +61,10 @@ export default function MemberLayout({ children }) {
       {/* Top Navigation Bar */}
       <header className={`member-top-nav ${isScrolled ? 'scrolled' : ''}`}>
         <style>{`
+          body {
+            background-color: #0A0A0E !important;
+          }
+
           .member-top-nav {
             position: fixed;
             top: 0;
@@ -70,16 +77,33 @@ export default function MemberLayout({ children }) {
             align-items: center;
             justify-content: space-between;
             background: transparent;
-            border-bottom: 1px solid transparent;
+            border-bottom: none;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          }
+
+          .member-top-nav::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(212, 168, 67, 0.0) 0%, rgba(212, 168, 67, 0.5) 50%, rgba(212, 168, 67, 0.0) 100%);
+            background-size: 200% 100%;
+            background-position: calc(var(--nav-scroll, 0px) * 0.3) 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
           }
 
           .member-top-nav.scrolled {
             background: rgba(12, 12, 18, 0.65);
             backdrop-filter: blur(40px);
             -webkit-backdrop-filter: blur(40px);
-            border-bottom: 1px solid rgba(212, 168, 67, 0.2);
             box-shadow: none;
+          }
+
+          .member-top-nav.scrolled::after {
+            opacity: 1;
           }
 
           .member-brand {

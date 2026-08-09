@@ -9,7 +9,7 @@ export default function AIPage() {
   const [messages, setMessages] = useState([
     {
       role: 'ai',
-      content: `Hello ${user?.name?.split(' ')[0] || 'there'}!\n\nI\'m your SM Connect AI Assistant. I can help you with contributions, events, campaigns, and more.\n\nHow can I serve you today?`,
+      content: `Hello ${user?.name?.split(' ')[0] || 'there'}! How can I help you today?`,
     },
   ]);
   const [input, setInput] = useState('');
@@ -134,7 +134,7 @@ export default function AIPage() {
             flexShrink: 0,
           }}
         >
-          {AI_SUGGESTIONS.map((s) => (
+          {AI_SUGGESTIONS.slice(0, 3).map((s) => (
             <button
               key={s}
               className="btn btn-secondary btn-sm"

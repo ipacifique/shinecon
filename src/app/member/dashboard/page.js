@@ -1,4 +1,5 @@
 'use client';
+import { useState, useEffect } from 'react';
 import { useApp } from '@/context/app-context';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -14,6 +15,29 @@ import {
 export default function MemberDashboard() {
   const { user, contributions, campaigns, events, announcements, settings } = useApp();
   const router = useRouter();
+
+  const [visitedActions, setVisitedActions] = useState({});
+  
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem('visitedActions');
+      if (stored) {
+        setVisitedActions(JSON.parse(stored));
+      }
+    } catch (e) {
+      console.error('Failed to load visited actions', e);
+    }
+  }, []);
+
+  const handleActionClick = (label) => {
+    try {
+      const newVisited = { ...visitedActions, [label]: Date.now() };
+      setVisitedActions(newVisited);
+      localStorage.setItem('visitedActions', JSON.stringify(newVisited));
+    } catch (e) {
+      console.error('Failed to save visited action', e);
+    }
+  };
 
   const myContributions = contributions.filter((c) => c.memberId === (user?.id || '1'));
   const myTotal = myContributions
@@ -165,14 +189,14 @@ export default function MemberDashboard() {
               label: 'Campaigns',
               href: '/member/campaigns',
               bg: 'rgba(212,168,67,0.2)',
-              hasNew: campaigns.some(c => c.status === 'active' && new Date() - new Date(c.startDate) < 3 * 24 * 60 * 60 * 1000),
+              hasNew: campaigns.some(c => c.status === 'active' && new Date() - new Date(c.startDate) < 3 * 24 * 60 * 60 * 1000 && (!visitedActions['Campaigns'] || new Date(c.startDate).getTime() > visitedActions['Campaigns'])),
             },
             {
               icon: <IconClipboard size={26} color="#D4A843" />,
               label: 'Attendance',
               href: '/member/attendance',
               bg: 'rgba(212,168,67,0.2)',
-              hasNew: events.some(e => new Date(e.date) >= new Date() && new Date(e.date) < new Date(Date.now() + 3 * 24 * 60 * 60 * 1000)),
+              hasNew: events.some(e => new Date(e.date) >= new Date() && new Date(e.date) < new Date(Date.now() + 3 * 24 * 60 * 60 * 1000) && (!visitedActions['Attendance'] || new Date(e.createdAt || e.date).getTime() > visitedActions['Attendance'])),
             },
             {
               icon: <IconSparkles size={26} color="#D4A843" />,
@@ -186,7 +210,7 @@ export default function MemberDashboard() {
               label: 'Announcements',
               href: '/member/announcements',
               bg: 'rgba(212,168,67,0.2)',
-              hasNew: announcements.some(a => new Date() - new Date(a.date) < 3 * 24 * 60 * 60 * 1000),
+              hasNew: announcements.some(a => new Date() - new Date(a.date) < 3 * 24 * 60 * 60 * 1000 && (!visitedActions['Announcements'] || new Date(a.date).getTime() > visitedActions['Announcements'])),
             },
             {
               icon: <OnlineLogoIcon name="life-buoy" size={26} color="#D4A843" />,
@@ -199,6 +223,7 @@ export default function MemberDashboard() {
             <Link
               key={action.label}
               href={action.href}
+              onClick={() => handleActionClick(action.label)}
               className={`glass-card quick-action-tile ${action.hasNew ? 'has-new' : ''}`}
               style={{ animationDelay: action.hasNew ? '0s' : `${0.2 + i * 0.1}s`, textDecoration: 'none' }}
             >
