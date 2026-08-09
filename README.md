@@ -59,7 +59,7 @@ flowchart TB
     end
 
     subgraph BackendLayer["Backend Layer (Next.js)"]
-        APIRoutes["⚡ API Routes"]
+        APIRoutes[" API Routes"]
         Prisma["🛠️ Prisma ORM"]
     end
 
