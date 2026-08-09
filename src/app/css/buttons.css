@@ -27,7 +27,7 @@
     0 4px 12px rgba(0, 0, 0, 0.2);
   
   /* Default Pulse Animation */
-  animation: glow-pulse-default 3s ease-in-out infinite;
+  animation: glow-pulse-default 8s ease-in-out infinite;
 }
 
 .btn:hover {

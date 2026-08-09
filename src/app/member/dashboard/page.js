@@ -106,7 +106,7 @@ export default function MemberDashboard() {
           }
         }
         .quick-action-tile.has-new {
-          animation: glowNewMix 2s infinite ease-in-out;
+          animation: glowNewMix 3s infinite ease-in-out;
         }
         .quick-action-tile-icon {
           width: 52px;
