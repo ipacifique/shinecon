@@ -51,27 +51,47 @@ SM Connect uses a custom **Liquid Glass Design System** featuring:
 ## System Architecture & Features
 
 ```mermaid
-architecture-beta
-    group client(cloud)[Client Layer]
-    group backend(cloud)[Backend Layer (Next.js)]
-    group data(database)[Data & External Services]
+flowchart TB
+    subgraph ClientLayer["Client Layer (Frontend)"]
+        direction LR
+        MemberApp["📱 Member App"]
+        AdminDash["💻 Admin Dashboard"]
+    end
 
-    service member(internet)[Member App] in client
-    service admin(internet)[Admin Dashboard] in client
+    subgraph BackendLayer["Backend Layer (Next.js)"]
+        APIRoutes["⚡ API Routes"]
+        Prisma["🛠️ Prisma ORM"]
+    end
 
-    service api(server)[API Routes] in backend
-    service prisma(server)[Prisma ORM] in backend
+    subgraph DataLayer["Data & External Services"]
+        direction LR
+        Postgres[("🐘 PostgreSQL")]
+        SMTP["📧 SMTP (Gmail)"]
+        Gemini["🤖 Gemini AI API"]
+    end
 
-    service pg(database)[PostgreSQL] in data
-    service smtp(server)[SMTP / Gmail] in data
-    service gemini(server)[Gemini AI API] in data
+    %% Connections
+    MemberApp -->|HTTPS| APIRoutes
+    AdminDash -->|HTTPS| APIRoutes
+    
+    APIRoutes -->|Prisma Client| Prisma
+    Prisma <-->|TCP/5432| Postgres
+    
+    APIRoutes -->|Nodemailer| SMTP
+    APIRoutes -->|REST| Gemini
 
-    member:R --> L:api
-    admin:R --> L:api
-    api:R --> L:prisma
-    prisma:R --> L:pg
-    api:B --> T:smtp
-    api:B --> T:gemini
+    %% Styling
+    style ClientLayer fill:#111,stroke:#d4a843,stroke-width:2px,color:#fff,stroke-dasharray: 5 5
+    style BackendLayer fill:#111,stroke:#d4a843,stroke-width:2px,color:#fff,stroke-dasharray: 5 5
+    style DataLayer fill:#111,stroke:#d4a843,stroke-width:2px,color:#fff,stroke-dasharray: 5 5
+    
+    style MemberApp fill:#222,stroke:#d4a843,stroke-width:1px,color:#fff
+    style AdminDash fill:#222,stroke:#d4a843,stroke-width:1px,color:#fff
+    style APIRoutes fill:#222,stroke:#d4a843,stroke-width:1px,color:#fff
+    style Prisma fill:#222,stroke:#d4a843,stroke-width:1px,color:#fff
+    style Postgres fill:#222,stroke:#d4a843,stroke-width:1px,color:#fff
+    style SMTP fill:#222,stroke:#d4a843,stroke-width:1px,color:#fff
+    style Gemini fill:#222,stroke:#d4a843,stroke-width:1px,color:#fff
 ```
 
 ### Core Features
