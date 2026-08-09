@@ -55,7 +55,7 @@ flowchart TB
     subgraph ClientLayer["Client Layer (Frontend)"]
         direction LR
         MemberApp[" Member App"]
-        AdminDash["💻 Admin Dashboard"]
+        AdminDash[" Admin Dashboard"]
     end
 
     subgraph BackendLayer["Backend Layer (Next.js)"]
