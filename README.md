@@ -51,21 +51,37 @@ SM Connect uses a custom **Liquid Glass Design System** featuring:
 ## System Architecture & Features
 
 ```mermaid
-flowchart LR
-    %% User Journey
-    Member([ Member]) -->|Accesses| App[ Member App]
-    App -->|Makes| Contrib[ Contributions]
-    App -->|Consults| AI[ AI Assistant]
-    
-    %% Admin Journey
-    Admin([ Admin]) -->|Manages| Dash[ Admin Dashboard]
-    Dash -->|Approves| Contrib
-    Dash -->|Monitors| Analytics[ Analytics & Reports]
-    
-    %% Styling
-    style Member fill:#0a0a0e,stroke:#d4a843,stroke-width:2px,color:#fff
-    style Admin fill:#0a0a0e,stroke:#d4a843,stroke-width:2px,color:#fff
+architecture-beta
+    group client(cloud)[Client Layer]
+    group backend(cloud)[Backend Layer (Next.js)]
+    group data(database)[Data & External Services]
+
+    service member(internet)[Member App] in client
+    service admin(internet)[Admin Dashboard] in client
+
+    service api(server)[API Routes] in backend
+    service prisma(server)[Prisma ORM] in backend
+
+    service pg(database)[PostgreSQL] in data
+    service smtp(server)[SMTP / Gmail] in data
+    service gemini(server)[Gemini AI API] in data
+
+    member:R --> L:api
+    admin:R --> L:api
+    api:R --> L:prisma
+    prisma:R --> L:pg
+    api:B --> T:smtp
+    api:B --> T:gemini
 ```
+
+### Core Features
+- **Member Management**: Comprehensive member profiles, registration, login, and secure email verification workflows.
+- **Financial & Contribution System**: Track tithes, offerings, campaigns, and pledges. Admins can verify, approve, and report on all financial activities.
+- **Campaigns & Pledges**: Launch fundraising campaigns and allow members to make pledges with progress tracking.
+- **Attendance Tracking**: Monitor service attendance and spiritual growth metrics.
+- **Announcements & Communications**: Global broadcast messages, targeted SMS/email functionality, and real-time alerts.
+- **AI Spiritual Assistant**: Integrated Google Gemini AI providing a conversational interface for spiritual guidance and biblical inquiries.
+- **Admin Analytics**: Powerful dashboard displaying trends, demographics, financial health, and actionable ministry insights.
 
 ---
 
