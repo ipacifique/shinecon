@@ -169,39 +169,38 @@ export default function AdminMembersPage() {
                   {formatDate(m.joinedDate)}
                 </td>
                 <td>
-                  <div style={{ display: 'flex', gap: 4 }}>
+                  <div style={{ display: 'flex', gap: 8 }}>
                     {m.status === 'pending' && (
                       <>
                         <button
-                          className="btn btn-gold btn-sm"
+                          className="btn-action-glass approve"
                           onClick={() => approveMember(m.id)}
                           title="Approve"
                         >
-                          ✓
+                          <OnlineLogoIcon name="check" size={14} />
                         </button>
                         <button
-                          className="btn btn-danger btn-sm"
+                          className="btn-action-glass reject"
                           onClick={() => rejectMember(m.id)}
                           title="Reject"
                         >
-                          ✗
+                          <OnlineLogoIcon name="x" size={14} />
                         </button>
                       </>
                     )}
                     <button
-                      className="btn btn-ghost btn-sm"
+                      className="btn-action-glass edit"
                       onClick={() => openEdit(m)}
                       title="Edit"
                     >
-                      <OnlineLogoIcon name="edit" size={16} />
+                      <OnlineLogoIcon name="pencil" size={14} />
                     </button>
                     <button
-                      className="btn btn-ghost btn-sm"
+                      className="btn-action-glass reject"
                       onClick={() => openDelete(m)}
                       title="Delete"
-                      style={{ color: 'var(--soft-red)' }}
                     >
-                      <OnlineLogoIcon name="trash-2" size={16} color="var(--soft-red)" />
+                      <OnlineLogoIcon name="trash-2" size={14} />
                     </button>
                   </div>
                 </td>
