@@ -65,7 +65,7 @@ flowchart TB
 
     subgraph DataLayer["Data & External Services"]
         direction LR
-        Postgres[("🐘 PostgreSQL")]
+        Postgres[(" PostgreSQL")]
         SMTP["📧 SMTP (Gmail)"]
         Gemini["🤖 Gemini AI API"]
     end
