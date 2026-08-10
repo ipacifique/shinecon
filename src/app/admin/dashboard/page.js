@@ -44,12 +44,9 @@ export default function AdminDashboard() {
     },
   ];
 
-  const pendingContributions = contributions.filter((c) => c.status === 'pending');
-  const pendingMembers = members.filter((m) => m.status === 'pending');
+  const MONTHLY_CONTRIBUTION_DATA = stats.chartData?.monthlyContributions || { labels: [], local: [], diaspora: [] };
 
-  const MONTHLY_CONTRIBUTION_DATA = getMonthlyContributionData(contributions);
-
-  const MEMBER_GROWTH_DATA = getMemberGrowth(members);
+  const MEMBER_GROWTH_DATA = stats.chartData?.memberGrowth || { labels: [], data: [] };
 
   return (
     <div className="flex-col gap-xl">

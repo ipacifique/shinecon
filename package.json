@@ -21,7 +21,8 @@
     "qrcode.react": "^4.2.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-google-autocomplete": "^2.7.5"
+    "react-google-autocomplete": "^2.7.5",
+    "swr": "^2.5.0"
   },
   "devDependencies": {
     "@prisma/config": "^7.9.0",

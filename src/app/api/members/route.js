@@ -7,6 +7,85 @@ function hashPassword(password) {
   return crypto.createHash('sha256').update(password).digest('hex');
 }
 
+export async function GET(request) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const page = parseInt(searchParams.get('page')) || 1;
+    const limit = parseInt(searchParams.get('limit')) || 20;
+    const status = searchParams.get('status');
+    const search = searchParams.get('search');
+    const skip = (page - 1) * limit;
+    
+    const where = { role: 'MEMBER' };
+    
+    if (status && status !== 'all') {
+      where.profile = { ...where.profile, approvalStatus: status.toUpperCase() };
+    }
+    
+    if (search) {
+      where.OR = [
+        { email: { contains: search, mode: 'insensitive' } },
+        { profile: { fullName: { contains: search, mode: 'insensitive' } } },
+      ];
+    }
+
+    const [users, totalCount] = await Promise.all([
+      prisma.user.findMany({
+        where,
+        skip,
+        take: limit,
+        orderBy: { createdAt: 'desc' },
+        select: {
+          id: true,
+          email: true,
+          role: true,
+          createdAt: true,
+          profile: {
+            select: {
+              fullName: true,
+              phone: true,
+              photoUrl: true,
+              memberType: true,
+              employment: true,
+              approvalStatus: true,
+              joinedDate: true,
+            },
+          },
+        },
+      }),
+      prisma.user.count({ where }),
+    ]);
+
+    const members = users.map((u) => ({
+      id: u.id,
+      name: u.profile?.fullName || '',
+      email: u.email,
+      phone: u.profile?.phone || '',
+      photo: u.profile?.photoUrl || null,
+      type: u.profile?.memberType?.toLowerCase() || 'local',
+      employment: u.profile?.employment?.toLowerCase() || 'employed',
+      status: u.profile?.approvalStatus?.toLowerCase() || 'pending',
+      joinedDate: u.profile?.joinedDate
+        ? new Date(u.profile.joinedDate).toISOString().split('T')[0]
+        : '',
+      lastLogin: u.createdAt ? new Date(u.createdAt).toISOString().split('T')[0] : '',
+    }));
+
+    return NextResponse.json({
+      members,
+      pagination: {
+        total: totalCount,
+        page,
+        limit,
+        totalPages: Math.ceil(totalCount / limit),
+      },
+    });
+  } catch (error) {
+    console.error('Failed to fetch members:', error);
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+  }
+}
+
 export async function POST(request) {
   try {
     const data = await request.json();
