@@ -238,6 +238,7 @@ export default function AdminMembersPage() {
           </div>
         )}
       </div>
+    )}
 
       <MemberModal
         modal={modal}
