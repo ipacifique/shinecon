@@ -113,7 +113,7 @@ export default function AdminContributionsPage() {
       {/* Main Tabs */}
       <div
         className="tab-container animate-fade-in-up stagger-1"
-        style={{ marginBottom: 'var(--space-xl)' }}
+        style={{ marginBottom: 'var(--space-xl)', border: 'none' }}
       >
         <button
           className={`tab-btn ${activeTab === 'transactions' ? 'active' : ''}`}
@@ -132,7 +132,7 @@ export default function AdminContributionsPage() {
       {activeTab === 'transactions' && (
         <div className="animate-fade-in">
           {/* Filters */}
-          <div className="tab-container" style={{ marginBottom: 'var(--space-md)' }}>
+          <div className="tab-container" style={{ marginBottom: 'var(--space-md)', border: 'none' }}>
             {['all', 'pending', 'approved', 'rejected'].map((f) => (
               <button
                 key={f}
@@ -146,7 +146,7 @@ export default function AdminContributionsPage() {
           </div>
 
           {/* Table */}
-          <div className="table-container">
+          <div className="table-container" style={{ border: 'none' }}>
             <table className="table">
               <thead>
                 <tr>

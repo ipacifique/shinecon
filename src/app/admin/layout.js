@@ -80,8 +80,11 @@ export default function AdminLayout({ children }) {
   };
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 10);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+      document.documentElement.style.setProperty('--nav-scroll', `${window.scrollY}px`);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -95,6 +98,9 @@ export default function AdminLayout({ children }) {
 
   return (
     <div className="layout-root admin-layout">
+      <style>{`
+        body { background-color: var(--bg-primary) !important; }
+      `}</style>
       {/* Sidebar */}
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`} style={{ top: 0 }}>
         {/* Brand Avatar */}

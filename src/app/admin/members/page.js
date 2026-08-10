@@ -84,7 +84,7 @@ export default function AdminMembersPage() {
         className="flex-between animate-fade-in-up stagger-1"
         style={{ marginBottom: 'var(--space-lg)', flexWrap: 'wrap', gap: 'var(--space-sm)' }}
       >
-        <div className="tab-container">
+        <div className="tab-container" style={{ border: 'none' }}>
           {['all', 'approved', 'pending', 'rejected'].map((f) => (
             <button
               key={f}
@@ -100,12 +100,12 @@ export default function AdminMembersPage() {
           placeholder="Search members..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          style={{ maxWidth: 300 }}
+          style={{ maxWidth: 300, border: 'none' }}
         />
       </div>
 
       {/* Table */}
-      <div className="table-container animate-fade-in-up stagger-2">
+      <div className="table-container animate-fade-in-up stagger-2" style={{ border: 'none' }}>
         <table className="table">
           <thead>
             <tr>

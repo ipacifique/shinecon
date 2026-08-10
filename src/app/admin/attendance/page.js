@@ -90,7 +90,7 @@ export default function AdminAttendancePage() {
             bg: 'rgba(59,91,219,0.1)',
           },
         ].map((s) => (
-          <div key={s.label} className="stat-card glass-card-static">
+          <div key={s.label} className="stat-card glass-card-static" style={{ border: 'none' }}>
             <div className="stat-icon" style={{ background: s.bg }}>
               <OnlineLogoIcon name={s.icon} size={24} />
             </div>
@@ -101,7 +101,7 @@ export default function AdminAttendancePage() {
       </div>
 
       {/* Table */}
-      <div className="table-container animate-fade-in-up stagger-2">
+      <div className="table-container animate-fade-in-up stagger-2" style={{ border: 'none' }}>
         <table className="table">
           <thead>
             <tr>
