@@ -13,7 +13,7 @@ import {
 } from '@/components/icons';
 
 export default function MemberDashboard() {
-  const { user, contributions, campaigns, events, announcements, settings } = useApp();
+  const { user, contributions = [], campaigns = [], events = [], announcements = [], settings } = useApp();
   const router = useRouter();
 
   const [visitedActions, setVisitedActions] = useState({});
