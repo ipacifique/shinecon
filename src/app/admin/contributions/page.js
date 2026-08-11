@@ -1,13 +1,13 @@
 'use client';
 import { useState } from 'react';
 import { useApp } from '@/context/app-context';
+import { useContributionsList } from '@/hooks/useFinance';
 import { formatCurrency, formatDate } from '@/lib/utils';
 import { OnlineLogoIcon } from '@/components/icons';
 import { ContributionModal } from '@/components/modals/ContributionModal';
 
 export default function AdminContributionsPage() {
   const {
-    contributions,
     approveContribution,
     rejectContribution,
     deleteContribution,
@@ -22,8 +22,11 @@ export default function AdminContributionsPage() {
 
   // Transactions state
   const [filter, setFilter] = useState('all');
+  const [page, setPage] = useState(1);
   const [selectedContrib, setSelectedContrib] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
+
+  const { contributions, pagination, isLoading } = useContributionsList(page, 20, filter);
 
   // Types state
   const [showTypeModal, setShowTypeModal] = useState(false);
@@ -44,7 +47,6 @@ export default function AdminContributionsPage() {
   });
   const [deleteTypeTarget, setDeleteTypeTarget] = useState(null);
 
-  const filtered = contributions.filter((c) => filter === 'all' || c.status === filter);
 
   const handleDelete = () => {
     deleteContribution(deleteTarget.id);
@@ -113,7 +115,7 @@ export default function AdminContributionsPage() {
       {/* Main Tabs */}
       <div
         className="tab-container animate-fade-in-up stagger-1"
-        style={{ marginBottom: 'var(--space-xl)' }}
+        style={{ marginBottom: 'var(--space-xl)', border: 'none' }}
       >
         <button
           className={`tab-btn ${activeTab === 'transactions' ? 'active' : ''}`}
@@ -129,26 +131,35 @@ export default function AdminContributionsPage() {
         </button>
       </div>
 
-      {activeTab === 'transactions' && (
+      {/* Main Content */}
+      {activeTab === 'transactions' ? (
         <div className="animate-fade-in">
-          {/* Filters */}
-          <div className="tab-container" style={{ marginBottom: 'var(--space-md)' }}>
-            {['all', 'pending', 'approved', 'rejected'].map((f) => (
-              <button
-                key={f}
-                onClick={() => setFilter(f)}
-                className={`tab-btn ${filter === f ? 'active' : ''}`}
-                style={{ padding: '4px 12px', fontSize: 'var(--text-sm)' }}
-              >
-                {f}
-              </button>
-            ))}
+          <div
+            className="flex-between animate-fade-in-up stagger-1"
+            style={{ marginBottom: 'var(--space-lg)', flexWrap: 'wrap', gap: 'var(--space-sm)' }}
+          >
+            <div className="tab-container">
+              {['all', 'approved', 'pending', 'failed'].map((f) => (
+                <button
+                  key={f}
+                  onClick={() => {
+                    setFilter(f);
+                    setPage(1);
+                  }}
+                  className={`tab-btn ${filter === f ? 'active' : ''}`}
+                >
+                  {f}
+                </button>
+              ))}
+            </div>
           </div>
 
-          {/* Table */}
-          <div className="table-container">
-            <table className="table">
-              <thead>
+          {isLoading ? (
+            <div style={{ padding: '2rem', textAlign: 'center' }}>Loading contributions...</div>
+          ) : (
+            <div className="table-container animate-fade-in-up stagger-2">
+              <table className="table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <thead>
                 <tr>
                   <th>Member</th>
                   <th className="hide-on-mobile">Type</th>
@@ -160,38 +171,47 @@ export default function AdminContributionsPage() {
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((c) => (
-                  <tr key={c.id}>
-                    <td style={{ fontWeight: 500, fontSize: 'var(--text-sm)' }}>{c.memberName}</td>
-                    <td className="hide-on-mobile" style={{ fontSize: 'var(--text-sm)' }}>{c.type}</td>
-                    <td>
-                      <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700 }}>
-                        {formatCurrency(c.amount, c.currency)}
-                      </span>
+                {contributions.length === 0 ? (
+                  <tr>
+                    <td colSpan="7" style={{ textAlign: 'center', padding: 'var(--space-xl)' }}>
+                      <div style={{ color: 'var(--text-secondary)' }}>
+                        No contributions found matching your filters.
+                      </div>
                     </td>
-                    <td className="hide-on-mobile">
-                      <code
-                        style={{
-                          padding: '2px 8px',
-                          borderRadius: 'var(--radius-sm)',
-                          background: 'var(--bg-tertiary)',
-                          fontSize: 'var(--text-xs)',
-                        }}
-                      >
-                        {c.reference}
-                      </code>
-                    </td>
-                    <td className="hide-on-mobile" style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
-                      {formatDate(c.date)}
-                    </td>
-                    <td>
-                      <span
-                        className={`badge ${c.status === 'approved' ? 'badge-green' : c.status === 'pending' ? 'badge-amber' : 'badge-red'}`}
-                      >
-                        {c.status}
-                      </span>
-                    </td>
-                    <td>
+                  </tr>
+                ) : (
+                  contributions.map((c) => (
+                    <tr key={c.id}>
+                      <td style={{ fontWeight: 500, fontSize: 'var(--text-sm)' }}>{c.memberName}</td>
+                      <td className="hide-on-mobile" style={{ fontSize: 'var(--text-sm)' }}>{c.type}</td>
+                      <td>
+                        <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700 }}>
+                          {formatCurrency(c.amount, c.currency)}
+                        </span>
+                      </td>
+                      <td className="hide-on-mobile">
+                        <code
+                          style={{
+                            padding: '2px 8px',
+                            borderRadius: 'var(--radius-sm)',
+                            background: 'var(--bg-tertiary)',
+                            fontSize: 'var(--text-xs)',
+                          }}
+                        >
+                          {c.reference}
+                        </code>
+                      </td>
+                      <td className="hide-on-mobile" style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
+                        {formatDate(c.date)}
+                      </td>
+                      <td>
+                        <span
+                          className={`badge ${c.status === 'approved' ? 'badge-green' : c.status === 'pending' ? 'badge-amber' : 'badge-red'}`}
+                        >
+                          {c.status}
+                        </span>
+                      </td>
+                      <td>
                       <div style={{ display: 'flex', gap: 4 }}>
                         {c.status === 'pending' && (
                           <>
@@ -225,14 +245,33 @@ export default function AdminContributionsPage() {
                       </div>
                     </td>
                   </tr>
-                ))}
+                )))}
               </tbody>
-            </table>
-          </div>
+              </table>
+              
+              {pagination && pagination.totalPages > 1 && (
+                <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', padding: '1rem' }}>
+                  <button 
+                    className="btn-secondary" 
+                    disabled={page === 1} 
+                    onClick={() => setPage(p => Math.max(1, p - 1))}
+                  >
+                    Previous
+                  </button>
+                  <span>Page {page} of {pagination.totalPages}</span>
+                  <button 
+                    className="btn-secondary" 
+                    disabled={page === pagination.totalPages} 
+                    onClick={() => setPage(p => Math.min(pagination.totalPages, p + 1))}
+                  >
+                    Next
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         </div>
-      )}
-
-      {activeTab === 'types' && (
+      ) : (
         <div className="animate-fade-in">
           <div
             style={{

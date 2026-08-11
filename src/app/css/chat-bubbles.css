@@ -15,7 +15,7 @@
 }
 .chat-bubble-ai {
   background: var(--glass-bg-heavy);
-  border: 1px solid var(--border-light);
+  border: none;
   border-bottom-left-radius: 4px;
 }
 

@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useApp } from '@/context/app-context';
+import { useMembersList } from '@/hooks/useMembers';
 import { getInitials, formatDate } from '@/lib/utils';
 import { OnlineLogoIcon } from '@/components/icons';
 import { MemberModal } from '@/components/modals/MemberModal';
@@ -14,24 +15,16 @@ const EMPTY_MEMBER = {
 };
 
 export default function AdminMembersPage() {
-  const { members, addMember, updateMember, deleteMember, approveMember, rejectMember, addToast } =
-    useApp();
+  const { addMember, updateMember, deleteMember, approveMember, rejectMember, addToast } = useApp();
+  
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1);
   const [modal, setModal] = useState(null); // 'create' | 'edit' | 'delete' | null
   const [editData, setEditData] = useState(EMPTY_MEMBER);
   const [deleteTarget, setDeleteTarget] = useState(null);
 
-  const filtered = members.filter((m) => {
-    if (filter !== 'all' && m.status !== filter) return false;
-    if (
-      search &&
-      !m.name.toLowerCase().includes(search.toLowerCase()) &&
-      !m.email.toLowerCase().includes(search.toLowerCase())
-    )
-      return false;
-    return true;
-  });
+  const { members, pagination, isLoading } = useMembersList(page, 20, filter, search);
 
   const openCreate = () => {
     setEditData({ ...EMPTY_MEMBER });
@@ -69,8 +62,7 @@ export default function AdminMembersPage() {
           <div>
             <h1>Member Management</h1>
             <p>
-              {members.length} total members •{' '}
-              {members.filter((m) => m.status === 'pending').length} pending approval
+              {pagination?.total || 0} total members
             </p>
           </div>
           <button className="btn btn-gold" onClick={openCreate}>
@@ -84,7 +76,7 @@ export default function AdminMembersPage() {
         className="flex-between animate-fade-in-up stagger-1"
         style={{ marginBottom: 'var(--space-lg)', flexWrap: 'wrap', gap: 'var(--space-sm)' }}
       >
-        <div className="tab-container">
+        <div className="tab-container" style={{ border: 'none' }}>
           {['all', 'approved', 'pending', 'rejected'].map((f) => (
             <button
               key={f}
@@ -99,15 +91,20 @@ export default function AdminMembersPage() {
           className="input"
           placeholder="Search members..."
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setPage(1); // Reset page on search
+          }}
           style={{ maxWidth: 300 }}
         />
       </div>
 
-      {/* Table */}
-      <div className="table-container animate-fade-in-up stagger-2">
-        <table className="table">
-          <thead>
+      {isLoading ? (
+        <div style={{ padding: '2rem', textAlign: 'center' }}>Loading members...</div>
+      ) : (
+        <div className="table-container animate-fade-in-up stagger-2">
+          <table className="table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <thead>
             <tr>
               <th>Member</th>
               <th>Contact</th>
@@ -118,7 +115,16 @@ export default function AdminMembersPage() {
             </tr>
           </thead>
           <tbody>
-            {filtered.map((m) => (
+            {members.length === 0 ? (
+                <tr>
+                  <td colSpan="6" style={{ textAlign: 'center', padding: 'var(--space-xl)' }}>
+                    <div style={{ color: 'var(--text-secondary)' }}>
+                      No members found matching your filters.
+                    </div>
+                  </td>
+                </tr>
+            ) : (
+                members.map((m) => (
               <tr key={m.id}>
                 <td>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)' }}>
@@ -205,20 +211,31 @@ export default function AdminMembersPage() {
                   </div>
                 </td>
               </tr>
-            ))}
+            )))}
           </tbody>
         </table>
-      </div>
-
-      {filtered.length === 0 && (
-        <div className="empty-state">
-          <div className="empty-state-icon">
-            <OnlineLogoIcon name="users" size={32} />
+        
+        {pagination && pagination.totalPages > 1 && (
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', padding: '1rem' }}>
+            <button 
+              className="btn-secondary" 
+              disabled={page === 1} 
+              onClick={() => setPage(p => Math.max(1, p - 1))}
+            >
+              Previous
+            </button>
+            <span>Page {page} of {pagination.totalPages}</span>
+            <button 
+              className="btn-secondary" 
+              disabled={page === pagination.totalPages} 
+              onClick={() => setPage(p => Math.min(pagination.totalPages, p + 1))}
+            >
+              Next
+            </button>
           </div>
-          <p className="empty-state-title">No members found</p>
-          <p className="empty-state-description">Try adjusting your filters or add a new member</p>
-        </div>
-      )}
+        )}
+      </div>
+    )}
 
       <MemberModal
         modal={modal}

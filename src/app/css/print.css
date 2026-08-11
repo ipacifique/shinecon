@@ -19,6 +19,6 @@
   .glass-card {
     backdrop-filter: none;
     background: white;
-    border: 1px solid #ddd;
+    border: none;
   }
 }

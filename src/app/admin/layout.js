@@ -1,7 +1,7 @@
 'use client';
 import { useRouter, usePathname } from 'next/navigation';
 import { useApp } from '@/context/app-context';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import {
   IconChart,
   IconUsers,
@@ -70,6 +70,18 @@ export default function AdminLayout({ children }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  const searchInputRef = useRef(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const unreadCount = notifications?.filter((n) => n.unread)?.length || 0;
   const markAllRead = () => {
@@ -80,8 +92,11 @@ export default function AdminLayout({ children }) {
   };
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 10);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+      document.documentElement.style.setProperty('--nav-scroll', `${window.scrollY}px`);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -95,6 +110,9 @@ export default function AdminLayout({ children }) {
 
   return (
     <div className="layout-root admin-layout">
+      <style>{`
+        body { background-color: var(--bg-primary) !important; }
+      `}</style>
       {/* Sidebar */}
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`} style={{ top: 0 }}>
         {/* Brand Avatar */}
@@ -206,10 +224,15 @@ export default function AdminLayout({ children }) {
               <OnlineLogoIcon name="search" size={16} color="var(--text-tertiary)" />
             </span>
             <input
+              ref={searchInputRef}
               placeholder={t('search', language)}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              style={{ paddingRight: 40 }}
             />
+            <div style={{ position: 'absolute', right: 12, pointerEvents: 'none', display: 'flex', alignItems: 'center' }}>
+              <kbd style={{ fontSize: 10, padding: '2px 4px', background: 'rgba(255,255,255,0.1)', borderRadius: 4, color: 'var(--text-tertiary)', fontFamily: 'monospace' }}>⌘K</kbd>
+            </div>
           </div>
 
           <div style={{ position: 'relative' }}>

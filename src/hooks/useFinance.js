@@ -1,10 +1,39 @@
 'use client';
-import { useState, useCallback } from 'react';
+import { useCallback, useState } from 'react';
+import useSWR, { mutate as globalMutate } from 'swr';
+
+const fetcher = (...args) => fetch(...args).then((res) => res.json());
+
+export function useContributionsList(page = 1, limit = 20, status = 'all') {
+  const query = new URLSearchParams({
+    page,
+    limit,
+    ...(status && status !== 'all' && { status }),
+  }).toString();
+
+  const { data, error, isLoading, mutate } = useSWR(
+    `/api/contributions?${query}`,
+    fetcher,
+    { keepPreviousData: true }
+  );
+
+  return {
+    contributions: data?.contributions || [],
+    pagination: data?.pagination || null,
+    isLoading,
+    isError: error,
+    mutate,
+  };
+}
 
 export function useFinance(addToast) {
-  const [contributions, setContributions] = useState([]);
   const [campaigns, setCampaigns] = useState([]);
   const [contributionTypes, setContributionTypes] = useState([]);
+
+  const triggerRevalidate = () => {
+    globalMutate((key) => typeof key === 'string' && key.startsWith('/api/contributions'));
+    globalMutate((key) => typeof key === 'string' && key.startsWith('/api/stats'));
+  };
 
   // ── Contributions CRUD ──────────────────────────────
   const addContribution = useCallback(
@@ -17,7 +46,7 @@ export function useFinance(addToast) {
         });
         if (res.ok) {
           const newContrib = await res.json();
-          setContributions((prev) => [newContrib, ...prev]);
+          triggerRevalidate();
           addToast('Contribution submitted! Pending approval.', 'success');
           return newContrib;
         } else {
@@ -41,7 +70,7 @@ export function useFinance(addToast) {
         });
         if (res.ok) {
           const updated = await res.json();
-          setContributions((prev) => prev.map((c) => (c.id === id ? { ...c, ...updated } : c)));
+          triggerRevalidate();
           addToast('Contribution updated', 'success');
         } else {
           addToast('Failed to update contribution', 'error');
@@ -59,7 +88,7 @@ export function useFinance(addToast) {
       try {
         const res = await fetch(`/api/contributions?id=${id}`, { method: 'DELETE' });
         if (res.ok) {
-          setContributions((prev) => prev.filter((c) => c.id !== id));
+          triggerRevalidate();
           addToast('Contribution deleted', 'warning');
         } else {
           addToast('Failed to delete contribution', 'error');
@@ -212,8 +241,6 @@ export function useFinance(addToast) {
   );
 
   return {
-    contributions,
-    setContributions,
     addContribution,
     updateContribution,
     deleteContribution,

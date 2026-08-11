@@ -14,7 +14,7 @@
 }
 .modal {
   background: var(--bg-secondary);
-  border: 1px solid var(--border-light);
+  border: none;
   border-radius: var(--radius-2xl);
   box-shadow: var(--glass-shadow-lg);
   width: 100%;
@@ -35,7 +35,7 @@
 }
 .modal-footer {
   padding: var(--space-lg);
-  border-top: 1px solid var(--border-light);
+  border-top: none;
   display: flex;
   justify-content: flex-end;
   gap: var(--space-sm);
