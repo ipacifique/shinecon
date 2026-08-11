@@ -27,7 +27,6 @@ export default function AdminContributionsPage() {
   const [deleteTarget, setDeleteTarget] = useState(null);
 
   const { contributions, pagination, isLoading } = useContributionsList(page, 20, filter);
-  const [deleteTarget, setDeleteTarget] = useState(null);
 
   // Types state
   const [showTypeModal, setShowTypeModal] = useState(false);

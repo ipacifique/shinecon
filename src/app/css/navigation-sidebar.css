@@ -8,7 +8,7 @@
   background: rgba(12, 12, 18, 0.88);
   backdrop-filter: blur(var(--glass-blur-heavy));
   -webkit-backdrop-filter: blur(var(--glass-blur-heavy));
-  border-right: 1px solid var(--border-light);
+  border-right: none;
   display: flex;
   flex-direction: column;
   z-index: var(--z-sticky);
@@ -50,14 +50,14 @@
 }
 .sidebar-link:hover:not(.active) {
   --glow-color: rgba(212, 168, 67, 0.5);
-  border-left: 1px solid rgba(212, 168, 67, 0.5);
+  border-left: none;
   border-bottom-color: transparent;
   box-shadow: -4px 6px 20px -2px var(--glow-color);
 }
 .sidebar-link.active {
   font-weight: 700;
   --glow-color: rgba(212, 168, 67, 0.7);
-  border-left: 3px solid rgba(212, 168, 67, 0.7);
+  border-left: none;
   border-bottom-color: transparent;
   animation: pulseShadow 8s infinite ease-in-out;
 }

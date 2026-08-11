@@ -6,7 +6,7 @@
   left: var(--sidebar-width);
   height: var(--topbar-height);
   background: transparent;
-  border-bottom: 1px solid transparent;
+  border-bottom: none;
   display: flex;
   align-items: center;
   justify-content: space-between;

@@ -15,7 +15,7 @@
   transform: scale(0.95);
 }
 .input:focus {
-  border-color: var(--gold);
+  
   box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.15);
 }
 .input::placeholder {
@@ -55,7 +55,7 @@
   transition: all var(--duration-fast) var(--ease-out);
 }
 .select:focus {
-  border-color: var(--gold);
+  
   box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.15);
 }
 
@@ -72,6 +72,6 @@
   transition: border-color var(--duration-fast);
 }
 .textarea:focus {
-  border-color: var(--gold);
+  
   box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.15);
 }
