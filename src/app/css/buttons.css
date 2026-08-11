@@ -26,16 +26,13 @@
     inset 0 -1px 4px rgba(0, 0, 0, 0.3),
     0 4px 12px rgba(0, 0, 0, 0.2);
   
-  /* Default Pulse Animation matches btn-gold */
-  --glow-color: rgba(212, 168, 67, 0.55);
-  animation: glow-pulse-gold 8s ease-in-out infinite;
+  /* Default Pulse Animation */
+  animation: glow-pulse-default 8s ease-in-out infinite;
 }
 
 .btn:hover {
   background: rgba(255, 255, 255, 0.05);
   transform: scale(1.03);
-  --glow-color: rgba(212, 168, 67, 0.95);
-  animation: glow-pulse-gold-hover 8s ease-in-out infinite;
 }
 .btn:active,
 button:active {
