@@ -14,7 +14,7 @@ export default function ProfilePage() {
     language,
     setLanguage,
     logout,
-    contributions,
+    contributions = [],
     addToast,
   } = useApp();
   const router = useRouter();
