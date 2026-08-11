@@ -25,5 +25,5 @@
   height: 12px;
   border-radius: 50%;
   background: var(--gold);
-  border: 3px solid var(--bg-primary);
+  border: none;
 }

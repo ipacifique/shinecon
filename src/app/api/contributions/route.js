@@ -2,6 +2,68 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { createPayment } from '@/lib/momo';
 
+export async function GET(request) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const page = parseInt(searchParams.get('page')) || 1;
+    const limit = parseInt(searchParams.get('limit')) || 20;
+    const status = searchParams.get('status');
+    const skip = (page - 1) * limit;
+
+    const where = {};
+    if (status && status !== 'all') {
+      where.status = status.toUpperCase();
+    }
+
+    const [dbContributions, totalCount] = await Promise.all([
+      prisma.contribution.findMany({
+        where,
+        skip,
+        take: limit,
+        orderBy: { createdAt: 'desc' },
+        select: {
+          id: true,
+          userId: true,
+          amount: true,
+          currency: true,
+          status: true,
+          createdAt: true,
+          user: { select: { profile: { select: { fullName: true, phone: true } } } },
+          contributionType: { select: { name: true } },
+          payment: { select: { transactionRef: true, phone: true } },
+        },
+      }),
+      prisma.contribution.count({ where }),
+    ]);
+
+    const contributions = dbContributions.map((c) => ({
+      id: c.id,
+      memberId: c.userId,
+      memberName: c.user.profile?.fullName || 'Unknown Member',
+      type: c.contributionType.name,
+      amount: Number(c.amount),
+      currency: c.currency,
+      reference: c.payment?.transactionRef || '',
+      status: c.status.toLowerCase(),
+      date: c.createdAt ? new Date(c.createdAt).toISOString().split('T')[0] : '',
+      phone: c.payment?.phone || c.user.profile?.phone || '',
+    }));
+
+    return NextResponse.json({
+      contributions,
+      pagination: {
+        total: totalCount,
+        page,
+        limit,
+        totalPages: Math.ceil(totalCount / limit),
+      },
+    });
+  } catch (error) {
+    console.error('Failed to fetch contributions:', error);
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+  }
+}
+
 export async function POST(request) {
   try {
     const data = await request.json();

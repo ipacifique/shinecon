@@ -1,8 +1,36 @@
 'use client';
-import { useState, useCallback } from 'react';
+import { useCallback } from 'react';
+import useSWR, { mutate as globalMutate } from 'swr';
+
+const fetcher = (...args) => fetch(...args).then((res) => res.json());
+
+export function useMembersList(page = 1, limit = 20, status = 'all', search = '') {
+  const query = new URLSearchParams({
+    page,
+    limit,
+    ...(status && status !== 'all' && { status }),
+    ...(search && { search })
+  }).toString();
+
+  const { data, error, isLoading, mutate } = useSWR(
+    `/api/members?${query}`,
+    fetcher,
+    { keepPreviousData: true }
+  );
+
+  return {
+    members: data?.members || [],
+    pagination: data?.pagination || null,
+    isLoading,
+    isError: error,
+    mutate,
+  };
+}
 
 export function useMembers(addToast) {
-  const [members, setMembers] = useState([]);
+  const triggerRevalidate = () => {
+    globalMutate((key) => typeof key === 'string' && key.startsWith('/api/members'));
+  };
 
   const addMember = useCallback(
     async (data) => {
@@ -14,7 +42,7 @@ export function useMembers(addToast) {
         });
         if (res.ok) {
           const newMember = await res.json();
-          setMembers((prev) => [newMember, ...prev]);
+          triggerRevalidate();
           addToast(`Member "${data.name}" registered successfully`, 'success');
           return newMember;
         } else {
@@ -39,7 +67,7 @@ export function useMembers(addToast) {
         });
         if (res.ok) {
           const updated = await res.json();
-          setMembers((prev) => prev.map((m) => (m.id === id ? { ...m, ...updated } : m)));
+          triggerRevalidate();
           addToast('Member updated successfully', 'success');
         } else {
           addToast('Failed to update member', 'error');
@@ -57,7 +85,7 @@ export function useMembers(addToast) {
       try {
         const res = await fetch(`/api/members?id=${id}`, { method: 'DELETE' });
         if (res.ok) {
-          setMembers((prev) => prev.filter((m) => m.id !== id));
+          triggerRevalidate();
           addToast('Member removed', 'warning');
         } else {
           addToast('Failed to delete member', 'error');
@@ -85,8 +113,6 @@ export function useMembers(addToast) {
   );
 
   return {
-    members,
-    setMembers,
     addMember,
     updateMember,
     deleteMember,

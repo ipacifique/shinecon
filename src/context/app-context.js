@@ -1,5 +1,6 @@
 'use client';
 import { createContext, useContext, useMemo, useEffect, useCallback } from 'react';
+import useSWR from 'swr';
 
 import { useAuth } from '@/hooks/useAuth';
 import { useUI } from '@/hooks/useUI';
@@ -8,24 +9,25 @@ import { useFinance } from '@/hooks/useFinance';
 import { useCommunications } from '@/hooks/useCommunications';
 
 const AppContext = createContext(null);
+const fetcher = (...args) => fetch(...args).then((res) => res.json());
 
 export function AppProvider({ children }) {
-  // Extract modular domain logic
   const ui = useUI();
   const auth = useAuth(ui.addToast);
+
+  // Domains
   const membersData = useMembers(ui.addToast);
   const financeData = useFinance(ui.addToast);
   const commsData = useCommunications(ui.addToast);
 
-  // ── Bootstrap (Load all data from DB) ─────────────────
+  // ── Bootstrap (Load non-refactored arrays) ─────────────────
   const bootstrap = useCallback(
     async (silent = false) => {
       try {
         const res = await fetch('/api/bootstrap?_t=' + Date.now(), { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
-          if (data.members) membersData.setMembers(data.members);
-          if (data.contributions) financeData.setContributions(data.contributions);
+          // Members and Contributions are now paginated via SWR on their respective pages
           if (data.campaigns) financeData.setCampaigns(data.campaigns);
           if (data.contributionTypes) financeData.setContributionTypes(data.contributionTypes);
           if (data.events) commsData.setEvents(data.events);
@@ -62,24 +64,27 @@ export function AppProvider({ children }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // ── Computed Stats ──────────────────────────────────
+  // Fetch Dashboard Stats globally using SWR (cached & revalidated)
+  const { data: statsData } = useSWR('/api/stats', fetcher, { 
+    refreshInterval: 60000 
+  });
+
   const stats = useMemo(
     () => ({
-      totalMembers: membersData.members.length,
-      approvedMembers: membersData.members.filter((m) => m.status === 'approved').length,
-      pendingMembers: membersData.members.filter((m) => m.status === 'pending').length,
-      totalContributions: financeData.contributions.filter((c) => c.status === 'approved').length,
-      pendingContributions: financeData.contributions.filter((c) => c.status === 'pending').length,
-      monthlyRWF: financeData.contributions
-        .filter((c) => c.status === 'approved' && c.currency === 'RWF')
-        .reduce((s, c) => s + c.amount, 0),
-      activeCampaigns: financeData.campaigns.filter((c) => c.status === 'active').length,
-      localMembers: membersData.members.filter((m) => m.type === 'local').length,
-      diasporaMembers: membersData.members.filter((m) => m.type === 'diaspora').length,
-      studentMembers: membersData.members.filter((m) => m.employment === 'student').length,
-      employedMembers: membersData.members.filter((m) => m.employment === 'employed').length,
+      totalMembers: statsData?.totalMembers || 0,
+      approvedMembers: statsData?.approvedMembers || 0,
+      pendingMembers: statsData?.pendingMembers || 0,
+      totalContributions: statsData?.totalContributions || 0,
+      pendingContributions: statsData?.pendingContributions || 0,
+      monthlyRWF: statsData?.monthlyRWF || 0,
+      activeCampaigns: statsData?.activeCampaigns || 0,
+      localMembers: statsData?.localMembers || 0,
+      diasporaMembers: statsData?.diasporaMembers || 0,
+      studentMembers: statsData?.studentMembers || 0,
+      employedMembers: statsData?.employedMembers || 0,
+      chartData: statsData?.chartData || null,
     }),
-    [membersData.members, financeData.contributions, financeData.campaigns],
+    [statsData]
   );
 
   const contextValue = useMemo(
@@ -98,7 +103,7 @@ export function AppProvider({ children }) {
       financeData,
       commsData,
       stats,
-    ],
+    ]
   );
 
   return <AppContext.Provider value={contextValue}>{children}</AppContext.Provider>;
