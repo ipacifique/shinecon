@@ -148,7 +148,7 @@ shine/
 
 ## Database Setup Guide
 
-This project uses **PostgreSQL** with **Prisma ORM**. Before proceeding, ensure that you have Node.js and PostgreSQL installed.
+This project uses **PostgreSQL** with **Prisma ORM**. Before proceeding, ensure that you have Node.js and PostgreSQL installed..
 
 ### 1. Environment Configuration
 
