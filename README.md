@@ -47,7 +47,7 @@ SM Connect uses a custom **Liquid Glass Design System** featuring:
 
 ---
 
-## System Architecture & Features:
+## System Architecture & Features::
 
 ```mermaid
 flowchart TB
