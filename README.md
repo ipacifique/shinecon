@@ -204,7 +204,7 @@ docker-compose up -d
 
 ---
 
-## License
+## License:
 
 © 2026 Shining Ministries. All rights reserved.
 
