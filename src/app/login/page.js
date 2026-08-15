@@ -381,7 +381,7 @@ export default function LoginPage() {
             <button
               type="submit"
               className="btn btn-gold"
-              style={{ width: 200 }}
+              style={{ width: 160 }}
               disabled={loading || incorrectPassword}
             >
               {loading ? (
@@ -390,14 +390,14 @@ export default function LoginPage() {
                     className="animate-spin"
                     style={{
                       display: 'inline-block',
-                      width: 18,
-                      height: 18,
+                      width: 14,
+                      height: 14,
                       border: 'none',
                       borderTopColor: '#fff',
                       borderRadius: '50%',
                     }}
                   />
-                  Signing in...
+                  Wait...
                 </span>
               ) : (
                 'Sign In'
