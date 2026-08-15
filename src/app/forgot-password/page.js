@@ -116,14 +116,21 @@ export default function ForgotPasswordPage() {
         }
         .auth-input-custom {
           width: 100%; padding: 10px 16px 10px 40px;
-          background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border-light);
+          background: rgba(255, 255, 255, 0.07); border: none;
           border-radius: 999px; color: #FFFFFF; font-size: 15px; outline: none;
           transition: all 0.2s; backdrop-filter: blur(10px);
         }
         .auth-input-custom::placeholder { color: rgba(255, 255, 255, 0.25); font-size: 13px; }
         .auth-input-custom:focus {
-          background: rgba(255, 255, 255, 0.12); border-color: var(--gold);
-          box-shadow: none;
+          background: rgba(255, 255, 255, 0.12);
+          box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.15);
+        }
+        .auth-input-custom:-webkit-autofill,
+        .auth-input-custom:-webkit-autofill:hover, 
+        .auth-input-custom:-webkit-autofill:focus, 
+        .auth-input-custom:-webkit-autofill:active {
+          -webkit-text-fill-color: var(--gold) !important;
+          transition: background-color 5000s ease-in-out 0s;
         }
       `}</style>
       <ParticlesBackground />
