@@ -131,7 +131,7 @@ export default function LoginPage() {
           width: 100%;
           padding: 10px 16px 10px 40px;
           background: rgba(255, 255, 255, 0.07);
-          border: 1px solid var(--border-light);
+          border: none;
           border-radius: 999px;
           color: #FFFFFF;
           font-size: 15px;
@@ -145,8 +145,7 @@ export default function LoginPage() {
         }
         .auth-input-custom:focus {
           background: rgba(255, 255, 255, 0.12);
-          border-color: var(--gold);
-          box-shadow: none;
+          box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.15);
         }
 
         .auth-options {
@@ -168,7 +167,7 @@ export default function LoginPage() {
           appearance: none;
           width: 14px;
           height: 14px;
-          border: 1px solid var(--border-light);
+          border: none;
           border-radius: 4px;
           background: rgba(255, 255, 255, 0.1);
           position: relative;
@@ -176,7 +175,6 @@ export default function LoginPage() {
         }
         .auth-checkbox:checked {
           background: var(--gold);
-          border-color: var(--gold);
         }
         .auth-checkbox:checked::after {
           content: '✓';
