@@ -2,7 +2,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useApp } from '@/context/app-context';
-import ParticlesBackground from '@/components/ParticlesBackground';
 
 export default function ForgotPasswordPage() {
   const router = useRouter();
@@ -133,7 +132,6 @@ export default function ForgotPasswordPage() {
           transition: background-color 5000s ease-in-out 0s;
         }
       `}</style>
-      <ParticlesBackground />
 
       <div
         className="auth-card glass-heavy"
