@@ -147,6 +147,13 @@ export default function LoginPage() {
           background: rgba(255, 255, 255, 0.12);
           box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.15);
         }
+        .auth-input-custom:-webkit-autofill,
+        .auth-input-custom:-webkit-autofill:hover, 
+        .auth-input-custom:-webkit-autofill:focus, 
+        .auth-input-custom:-webkit-autofill:active {
+          -webkit-text-fill-color: var(--gold) !important;
+          transition: background-color 5000s ease-in-out 0s;
+        }
 
         .auth-options {
           display: flex;
