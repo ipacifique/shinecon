@@ -107,6 +107,17 @@ export default function ForgotPasswordPage() {
           animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
           animation-delay: 0.7s;
         }
+        
+        .auth-signup-container {
+          margin-top: 12px;
+          text-align: center;
+          font-size: 13px;
+          color: rgba(255, 255, 255, 0.75);
+          padding-top: 12px;
+          border-top: 1px solid rgba(212, 168, 67, 0.2);
+          animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+          animation-delay: 0.7s;
+        }
 
         .auth-input-wrapper { position: relative; margin-bottom: 16px; }
         .auth-input-icon {
@@ -348,16 +359,15 @@ export default function ForgotPasswordPage() {
           </div>
         </form>
 
-        <div className="auth-login-link" style={{ textAlign: 'center', marginTop: 16 }}>
-          <span style={{ color: 'var(--text-secondary)', fontSize: 13 }}>
-            Remember your password?{' '}
-          </span>
-          <span
+        <div className="auth-signup-container">
+          Remember your password?
+          <button
+            className="btn btn-ghost btn-sm"
+            style={{ marginLeft: 6 }}
             onClick={() => router.push('/login')}
-            style={{ color: 'var(--gold)', fontWeight: 600, cursor: 'pointer', fontSize: 13 }}
           >
-            Log in
-          </span>
+            Log In
+          </button>
         </div>
 
         {testUrl && (

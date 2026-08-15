@@ -106,6 +106,17 @@ export default function RegisterPage() {
           animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
           animation-delay: 0.8s;
         }
+        
+        .auth-signup-container {
+          margin-top: 12px;
+          text-align: center;
+          font-size: 13px;
+          color: rgba(255, 255, 255, 0.75);
+          padding-top: 12px;
+          border-top: 1px solid rgba(212, 168, 67, 0.2);
+          animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+          animation-delay: 0.8s;
+        }
       `}</style>
       <div
         className="auth-card glass-heavy"
@@ -366,12 +377,16 @@ export default function RegisterPage() {
           )}
         </form>
 
-        <p className="auth-footer" style={{ marginTop: 16 }}>
-          Already have an account?{' '}
-          <a href="/login" style={{ color: 'var(--gold)', fontWeight: 600 }}>
+        <div className="auth-signup-container">
+          Already have an account?
+          <button
+            className="btn btn-ghost btn-sm"
+            style={{ marginLeft: 6 }}
+            onClick={() => router.push('/login')}
+          >
             Sign In
-          </a>
-        </p>
+          </button>
+        </div>
       </div>
 
       {showSuccessModal && (
