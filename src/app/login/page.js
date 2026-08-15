@@ -231,7 +231,7 @@ export default function LoginPage() {
           animation-delay: 0.6s;
         }
 
-        form button[type="submit"] {
+        .auth-submit-wrapper {
           animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
           animation-delay: 0.7s;
         }
@@ -377,7 +377,7 @@ export default function LoginPage() {
             </span>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'center', width: '100%', marginTop: 12 }}>
+          <div className="auth-submit-wrapper" style={{ display: 'flex', justifyContent: 'center', width: '100%', marginTop: 12 }}>
             <button
               type="submit"
               className="btn btn-gold"
