@@ -339,6 +339,8 @@ export default function ForgotPasswordPage() {
                 height: '42px',
                 fontWeight: 600,
                 letterSpacing: '0.5px',
+                animation: 'none',
+                boxShadow: '0 4px 12px rgba(212, 168, 67, 0.3)',
               }}
             >
               {loading ? (
