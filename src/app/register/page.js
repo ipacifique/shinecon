@@ -2,7 +2,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useApp } from '@/context/app-context';
-import ParticlesBackground from '@/components/ParticlesBackground';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -108,7 +107,6 @@ export default function RegisterPage() {
           animation-delay: 0.8s;
         }
       `}</style>
-      <ParticlesBackground />
       <div
         className="auth-card glass-heavy"
         style={{

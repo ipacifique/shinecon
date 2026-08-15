@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useApp } from '@/context/app-context';
 import { OnlineLogoIcon } from '@/components/icons';
-import ParticlesBackground from '@/components/ParticlesBackground';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -237,8 +236,6 @@ export default function LoginPage() {
           animation-delay: 0.8s;
         }
       `}</style>
-
-      <ParticlesBackground />
 
       <div className="auth-card-custom">
         <div className="auth-logo-custom" onClick={handleLogoClick} style={{ cursor: 'pointer' }}>
