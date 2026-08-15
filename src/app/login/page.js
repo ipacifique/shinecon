@@ -151,7 +151,7 @@ export default function LoginPage() {
         .auth-input-custom:-webkit-autofill:hover, 
         .auth-input-custom:-webkit-autofill:focus, 
         .auth-input-custom:-webkit-autofill:active {
-          -webkit-text-fill-color: var(--gold) !important;
+          -webkit-text-fill-color: #FFFFFF !important;
           transition: background-color 5000s ease-in-out 0s;
         }
 
