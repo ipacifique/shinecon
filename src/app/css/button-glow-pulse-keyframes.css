@@ -54,8 +54,7 @@
 /* Base glow logic */
 .btn-gold {
   --glow-color: rgba(212, 168, 67, 0.55);
-
-  animation: glow-pulse-gold 8s ease-in-out infinite;
+  animation: none;
 }
 .btn-gold:hover {
   --glow-color: rgba(212, 168, 67, 0.95);
