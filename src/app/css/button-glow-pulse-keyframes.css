@@ -79,6 +79,16 @@
   }
 }
 
+.btn-gold-hover-only {
+  --glow-color: rgba(212, 168, 67, 0.55);
+  box-shadow: none;
+  animation: none;
+}
+.btn-gold-hover-only:hover {
+  --glow-color: rgba(212, 168, 67, 0.95);
+  animation: glow-pulse-gold-hover 8s ease-in-out infinite;
+}
+
 .btn-primary {
   --glow-color: rgba(59, 91, 219, 0.55);
 

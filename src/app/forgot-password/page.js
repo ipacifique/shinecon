@@ -332,15 +332,13 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="btn btn-gold"
+              className="btn btn-gold-hover-only"
               style={{
                 width: '100%',
                 borderRadius: '999px',
                 height: '42px',
                 fontWeight: 600,
                 letterSpacing: '0.5px',
-                animation: 'none',
-                boxShadow: '0 4px 12px rgba(212, 168, 67, 0.3)',
               }}
             >
               {loading ? (
