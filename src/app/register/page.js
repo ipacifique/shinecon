@@ -255,7 +255,7 @@ export default function RegisterPage() {
               <div style={{ display: 'flex', justifyContent: 'center' }}>
                 <button
                   type="button"
-                  className="btn btn-gold"
+                  className="btn btn-ghost"
                   style={{ width: 200 }}
                   onClick={() => setStep(2)}
                 >
@@ -335,7 +335,7 @@ export default function RegisterPage() {
                 </button>
                 <button
                   type="submit"
-                  className="btn btn-gold"
+                  className="btn btn-ghost"
                   style={{ width: 160 }}
                   disabled={loading || !form.agreeTerms}
                 >
@@ -432,7 +432,7 @@ export default function RegisterPage() {
               log in once your account is approved.
             </p>
             <button
-              className="btn btn-gold"
+              className="btn btn-ghost"
               style={{ width: '100%' }}
               onClick={() => router.push('/login')}
             >

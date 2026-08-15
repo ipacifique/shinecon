@@ -380,7 +380,7 @@ export default function LoginPage() {
           <div className="auth-submit-wrapper" style={{ display: 'flex', justifyContent: 'center', width: '100%', marginTop: 12 }}>
             <button
               type="submit"
-              className="btn btn-gold"
+              className="btn btn-ghost"
               style={{ width: 160 }}
               disabled={loading || incorrectPassword}
             >
@@ -461,7 +461,7 @@ export default function LoginPage() {
               is reviewed to sign in.
             </p>
             <button
-              className="btn btn-gold"
+              className="btn btn-ghost"
               style={{ width: '100%' }}
               onClick={() => setShowReviewModal(false)}
             >

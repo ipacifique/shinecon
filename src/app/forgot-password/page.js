@@ -343,7 +343,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="btn btn-gold"
+              className="btn btn-ghost"
               style={{ width: 200 }}
             >
               {loading ? (
