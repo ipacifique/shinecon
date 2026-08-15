@@ -251,7 +251,7 @@ export default function LoginPage() {
           />
         </div>
 
-        <h1 className="auth-title-custom">Welcome Back</h1>
+
         <p className="auth-subtitle-custom">Sign in to SM Connect</p>
 
         <form onSubmit={handleSubmit}>
