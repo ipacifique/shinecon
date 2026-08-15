@@ -58,7 +58,7 @@
 }
 .btn-gold:hover {
   --glow-color: rgba(212, 168, 67, 0.95);
-  animation: glow-pulse-gold-hover 8s ease-in-out infinite;
+  animation: none;
 }
 @keyframes glow-pulse-gold-hover {
   0%,
