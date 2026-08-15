@@ -332,14 +332,8 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="btn btn-gold-hover-only"
-              style={{
-                width: '100%',
-                borderRadius: '999px',
-                height: '42px',
-                fontWeight: 600,
-                letterSpacing: '0.5px',
-              }}
+              className="btn btn-gold"
+              style={{ width: 200 }}
             >
               {loading ? (
                 <div className="spinner" style={{ width: 16, height: 16, borderWidth: 2 }} />
