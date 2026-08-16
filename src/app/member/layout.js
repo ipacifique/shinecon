@@ -204,11 +204,6 @@ export default function MemberLayout({ children }) {
             display: none;
           }
 
-          @keyframes slideInLeft {
-            from { transform: translateX(-100%); }
-            to { transform: translateX(0); }
-          }
-
           .mobile-nav-drawer {
             position: fixed;
             top: 0;
@@ -225,7 +220,28 @@ export default function MemberLayout({ children }) {
             gap: 12px;
             z-index: 1000;
             box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
-            animation: slideInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateX(-100%);
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+          }
+
+          .mobile-nav-drawer.mobile-open {
+            transform: translateX(0);
+          }
+
+          .mobile-nav-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 198;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+          }
+
+          .mobile-nav-overlay.mobile-open {
+            opacity: 1;
+            pointer-events: auto;
           }
 
           .member-logout-desktop {
@@ -325,97 +341,89 @@ export default function MemberLayout({ children }) {
       </header>
 
       {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <>
+      <>
+        <div
+          className={`mobile-nav-overlay ${mobileMenuOpen ? 'mobile-open' : ''}`}
+          onClick={() => setMobileMenuOpen(false)}
+        />
+        <div className={`mobile-nav-drawer ${mobileMenuOpen ? 'mobile-open' : ''}`}>
           <div
-            onClick={() => setMobileMenuOpen(false)}
+            className="drawer-header"
             style={{
-              position: 'fixed',
-              inset: 0,
-              background: 'rgba(0,0,0,0.5)',
-              zIndex: 198,
-              backdropFilter: 'blur(4px)',
+              padding: '24px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
             }}
-          />
-          <div className="mobile-nav-drawer">
+          >
             <div
-              className="drawer-header"
-              style={{
-                padding: '24px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
+              style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }}
+              onClick={() => {
+                router.push('/member/profile');
+                setMobileMenuOpen(false);
               }}
+              title="View Profile"
             >
               <div
-                style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }}
-                onClick={() => {
-                  router.push('/member/profile');
-                  setMobileMenuOpen(false);
+                className="avatar-circle"
+                style={{
+                  width: 32,
+                  height: 32,
+                  fontSize: 14,
+                  background: user?.photo
+                    ? `url("${user.photo}") center/cover`
+                    : 'linear-gradient(135deg, var(--gold), var(--gold-dark))',
+                  color: '#fff',
+                  borderRadius: '50%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontWeight: 'bold',
                 }}
-                title="View Profile"
               >
-                <div
-                  className="avatar-circle"
-                  style={{
-                    width: 32,
-                    height: 32,
-                    fontSize: 14,
-                    background: user?.photo
-                      ? `url("${user.photo}") center/cover`
-                      : 'linear-gradient(135deg, var(--gold), var(--gold-dark))',
-                    color: '#fff',
-                    borderRadius: '50%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontWeight: 'bold',
-                  }}
-                >
-                  {!user?.photo && <IconUser size={18} />}
-                </div>
-                <span style={{ fontWeight: 700, fontSize: '1.1rem' }}>
-                  {settings?.['branding.ministryName'] || 'Shining Ministries'}
-                </span>
+                {!user?.photo && <IconUser size={18} />}
               </div>
-            </div>
-            {NAV_ITEMS.map((item) => (
-              <button
-                key={item.href}
-                className={`member-nav-item ${pathname === item.href ? 'active' : ''}`}
-                onClick={() => {
-                  router.push(item.href);
-                  setMobileMenuOpen(false);
-                }}
-                style={{ width: '100%', justifyContent: 'flex-start', padding: '12px 16px' }}
-              >
-                <span style={{ fontSize: 18 }}>{item.icon}</span>
-                <span style={{ fontSize: 15 }}>
-                  {t(item.label.toLowerCase().replace(' ', '_'), language)}
-                </span>
-              </button>
-            ))}
-            <div style={{ height: 1, background: 'var(--border-light)', margin: '8px 0' }} />
-            <button
-              className="member-nav-item"
-              onClick={() => {
-                logout();
-              }}
-              style={{
-                width: '100%',
-                justifyContent: 'flex-start',
-                padding: '12px 16px',
-                color: 'var(--soft-red)',
-              }}
-            >
-              <span style={{ fontSize: 18 }}>
-                <OnlineLogoIcon name="log-out" size={20} />
+              <span style={{ fontWeight: 700, fontSize: '1.1rem' }}>
+                {settings?.['branding.ministryName'] || 'Shining Ministries'}
               </span>
-              <span style={{ fontSize: 15 }}>Logout</span>
-            </button>
+            </div>
           </div>
-        </>
-      )}
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.href}
+              className={`member-nav-item ${pathname === item.href ? 'active' : ''}`}
+              onClick={() => {
+                router.push(item.href);
+                setMobileMenuOpen(false);
+              }}
+              style={{ width: '100%', justifyContent: 'flex-start', padding: '12px 16px' }}
+            >
+              <span style={{ fontSize: 18 }}>{item.icon}</span>
+              <span style={{ fontSize: 15 }}>
+                {t(item.label.toLowerCase().replace(' ', '_'), language)}
+              </span>
+            </button>
+          ))}
+          <div style={{ height: 1, background: 'var(--border-light)', margin: '8px 0' }} />
+          <button
+            className="member-nav-item"
+            onClick={() => {
+              logout();
+            }}
+            style={{
+              width: '100%',
+              justifyContent: 'flex-start',
+              padding: '12px 16px',
+              color: 'var(--soft-red)',
+            }}
+          >
+            <span style={{ fontSize: 18 }}>
+              <OnlineLogoIcon name="log-out" size={20} />
+            </span>
+            <span style={{ fontSize: 15 }}>Logout</span>
+          </button>
+        </div>
+      </>
 
       {/* Main Content */}
       <main className="member-main">{children}</main>
