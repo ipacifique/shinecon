@@ -482,21 +482,6 @@ export default function AdminLayout({ children }) {
         </div>
       </header>
 
-      {/* Mobile overlay */}
-      {sidebarOpen && (
-        <div
-          onClick={() => setSidebarOpen(false)}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(0,0,0,0.4)',
-            zIndex: 'calc(var(--z-sticky) - 1)',
-            display: 'none',
-          }}
-          id="sidebar-overlay"
-        />
-      )}
-      <style>{`@media (max-width: 1024px) { #sidebar-overlay { display: block !important; } }`}</style>
 
       {/* Main Content */}
       <main className="page-admin" style={{ paddingTop: `calc(var(--topbar-height) + 28px)` }}>
