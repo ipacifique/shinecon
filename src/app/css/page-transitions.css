@@ -11,5 +11,5 @@
 }
 
 .page-transition {
-  animation: pageTransition 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: pageTransition 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

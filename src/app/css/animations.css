@@ -148,16 +148,16 @@
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.5s var(--ease-out);
+  animation: fadeIn 0.8s var(--ease-out);
 }
 .animate-fade-in-up {
-  animation: fadeInUp 0.6s var(--ease-out);
+  animation: fadeInUp 1s var(--ease-out);
 }
 .animate-slide-up {
-  animation: slideUp 0.4s var(--ease-spring);
+  animation: slideUp 0.8s var(--ease-spring);
 }
 .animate-scale-in {
-  animation: scaleIn 0.3s var(--ease-spring);
+  animation: scaleIn 0.8s var(--ease-spring);
 }
 .animate-float {
   animation: float 6s ease-in-out infinite;
@@ -173,26 +173,26 @@
 }
 
 .stagger-1 {
-  animation-delay: 0.1s;
+  animation-delay: 0.15s;
   animation-fill-mode: both;
 }
 .stagger-2 {
-  animation-delay: 0.2s;
-  animation-fill-mode: both;
-}
-.stagger-3 {
   animation-delay: 0.3s;
   animation-fill-mode: both;
 }
+.stagger-3 {
+  animation-delay: 0.45s;
+  animation-fill-mode: both;
+}
 .stagger-4 {
-  animation-delay: 0.4s;
+  animation-delay: 0.6s;
   animation-fill-mode: both;
 }
 .stagger-5 {
-  animation-delay: 0.5s;
+  animation-delay: 0.75s;
   animation-fill-mode: both;
 }
 .stagger-6 {
-  animation-delay: 0.6s;
+  animation-delay: 0.9s;
   animation-fill-mode: both;
 }
