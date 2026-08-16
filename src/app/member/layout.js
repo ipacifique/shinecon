@@ -220,7 +220,7 @@ export default function MemberLayout({ children }) {
             gap: 8px;
             z-index: 199;
             box-shadow: none;
-            animation: fadeInDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
           }
 
           .member-logout-desktop {

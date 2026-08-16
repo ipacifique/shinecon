@@ -59,7 +59,7 @@ export default function MemberDashboard() {
         .dash-hero-card {
           padding: 36px 40px;
           cursor: default;
-          animation: fadeUpIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+          animation: fadeUpIn 1.0s cubic-bezier(0.16, 1, 0.3, 1) backwards;
         }
 
         .scroll-row-container {
@@ -92,7 +92,7 @@ export default function MemberDashboard() {
           scroll-snap-align: start;
           padding: 24px;
           cursor: pointer;
-          animation: fadeUpIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+          animation: fadeUpIn 1.0s cubic-bezier(0.16, 1, 0.3, 1) backwards;
         }
 
         .section-header {
@@ -114,7 +114,7 @@ export default function MemberDashboard() {
           align-items: center;
           gap: 12px;
           cursor: pointer;
-          animation: fadeUpIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+          animation: fadeUpIn 1.0s cubic-bezier(0.16, 1, 0.3, 1) backwards;
           text-align: center;
           border: 1px solid transparent;
           transition: all 0.3s ease;
