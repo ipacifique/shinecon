@@ -118,7 +118,7 @@ export default function ProfilePage() {
             borderRadius: '50%',
             background: user?.photo
               ? `url("${user.photo}") center/cover`
-              : 'linear-gradient(135deg, var(--gold), var(--gold-dark))',
+              : `url("/logo.png") center/cover`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -134,7 +134,6 @@ export default function ProfilePage() {
             boxShadow: 'none',
           }}
         >
-          {!user?.photo && <IconUser size={32} />}
           <div
             style={{
               position: 'absolute',

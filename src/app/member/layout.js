@@ -290,7 +290,7 @@ export default function MemberLayout({ children }) {
               cursor: 'pointer',
               background: user?.photo
                 ? `url("${user.photo}") center/cover`
-                : 'linear-gradient(180deg, #D4A843 0%, #A37A24 100%)',
+                : `url("/logo.png") center/cover`,
               border: 'none',
               transition: 'border-color 0.2s',
               color: '#fff',
@@ -303,7 +303,6 @@ export default function MemberLayout({ children }) {
             onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#D4A843')}
             onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'transparent')}
           >
-            {!user?.photo && <IconUser size={18} />}
           </div>
           <button
             className="btn btn-secondary btn-icon mobile-toggle-btn"
@@ -365,7 +364,7 @@ export default function MemberLayout({ children }) {
                   fontSize: 14,
                   background: user?.photo
                     ? `url("${user.photo}") center/cover`
-                    : 'linear-gradient(135deg, var(--gold), var(--gold-dark))',
+                    : `url("/logo.png") center/cover`,
                   color: '#fff',
                   borderRadius: '50%',
                   display: 'flex',
@@ -374,7 +373,6 @@ export default function MemberLayout({ children }) {
                   fontWeight: 'bold',
                 }}
               >
-                {!user?.photo && <IconUser size={18} />}
               </div>
               <span style={{ fontWeight: 700, fontSize: '1.1rem' }}>
                 {settings?.['branding.ministryName'] || 'Shining Ministries'}

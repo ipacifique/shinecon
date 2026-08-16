@@ -166,7 +166,7 @@ export default function AdminLayout({ children }) {
               fontSize: 18,
               background: user?.photo
                 ? `url("${user.photo}") center/cover`
-                : 'linear-gradient(180deg, #D4A843 0%, #A37A24 100%)',
+                : `url("/logo.png") center/cover`,
               color: '#fff',
               borderRadius: '50%',
               display: 'flex',
@@ -175,7 +175,6 @@ export default function AdminLayout({ children }) {
               fontWeight: 'bold',
             }}
           >
-            {!user?.photo && <IconUser size={24} />}
           </div>
         </div>
 
