@@ -221,7 +221,7 @@ export default function MemberLayout({ children }) {
             z-index: 1000;
             box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
             transform: translateX(-100%);
-            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.8s var(--ease-spring);
           }
 
           .mobile-nav-drawer.mobile-open {
