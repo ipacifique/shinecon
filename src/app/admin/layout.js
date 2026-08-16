@@ -292,7 +292,8 @@ export default function AdminLayout({ children }) {
                     {searchResults.map((result) => (
                       <button
                         key={`${result.type}-${result.id}`}
-                        onClick={() => {
+                        onMouseDown={(e) => {
+                          e.preventDefault();
                           setSearchQuery('');
                           setShowSearchResults(false);
                           router.push(result.url);
