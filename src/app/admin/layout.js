@@ -350,7 +350,7 @@ export default function AdminLayout({ children }) {
             position: 'fixed',
             inset: 0,
             background: 'rgba(0,0,0,0.4)',
-            zIndex: 'var(--z-sticky)',
+            zIndex: 'calc(var(--z-sticky) - 1)',
             display: 'none',
           }}
           id="sidebar-overlay"
