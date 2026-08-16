@@ -219,7 +219,7 @@ export default function MemberLayout({ children }) {
             flex-direction: column;
             gap: 12px;
             z-index: 1000;
-            box-shadow: none;
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
             transform: translateX(-100%);
             transition: transform 0.8s var(--ease-spring);
           }
@@ -273,9 +273,6 @@ export default function MemberLayout({ children }) {
             .member-top-nav {
               padding: 0 16px;
             }
-            .mobile-nav-drawer {
-              top: 88px;
-            }
           }
 
 
@@ -308,21 +305,11 @@ export default function MemberLayout({ children }) {
           >
             {!user?.photo && <IconUser size={18} />}
           </div>
-          <span 
-            className="brand-app-name"
-            style={{ fontWeight: 700, fontSize: '1.1rem', whiteSpace: 'nowrap' }}
-          >
-            {settings?.['branding.ministryName'] || 'Shining Ministries'}
-          </span>
           <button
             className="btn btn-secondary btn-icon mobile-toggle-btn"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={() => setMobileMenuOpen(true)}
           >
-            {mobileMenuOpen ? (
-              <OnlineLogoIcon name="x" size={20} />
-            ) : (
-              <OnlineLogoIcon name="menu" size={20} />
-            )}
+            <OnlineLogoIcon name="menu" size={20} />
           </button>
         </div>
 
@@ -393,6 +380,13 @@ export default function MemberLayout({ children }) {
                 {settings?.['branding.ministryName'] || 'Shining Ministries'}
               </span>
             </div>
+            <button
+              className="btn btn-secondary btn-icon"
+              onClick={() => setMobileMenuOpen(false)}
+              style={{ width: 36, height: 36, background: 'transparent', border: 'none' }}
+            >
+              <OnlineLogoIcon name="x" size={20} />
+            </button>
           </div>
           {NAV_ITEMS.map((item) => (
             <button

@@ -235,7 +235,6 @@ export default function AdminLayout({ children }) {
       {/* Top Bar */}
       <header className={`topbar ${isScrolled ? 'scrolled' : ''}`} style={{ top: 0 }}>
         <div className="topbar-left">
-          <h1 className="topbar-title" style={{ marginRight: '16px' }}>{currentPage?.label || 'Dashboard'}</h1>
           <button
             className="btn btn-icon"
             onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -245,6 +244,7 @@ export default function AdminLayout({ children }) {
             <OnlineLogoIcon name="menu" size={24} />
           </button>
           <style>{`@media (max-width: 1024px) { #sidebar-toggle { display: flex !important; } }`}</style>
+          <h1 className="topbar-title">{currentPage?.label || 'Dashboard'}</h1>
         </div>
         <div className="topbar-right">
           <div className="topbar-search" style={{ position: 'relative' }}>
