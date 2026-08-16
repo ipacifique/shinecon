@@ -97,3 +97,9 @@
   letter-spacing: 0.08em;
   color: var(--text-tertiary);
 }
+
+@media (max-width: 1024px) {
+  .sidebar-brand {
+    display: none !important;
+  }
+}
