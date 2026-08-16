@@ -204,23 +204,28 @@ export default function MemberLayout({ children }) {
             display: none;
           }
 
+          @keyframes slideInLeft {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+          }
+
           .mobile-nav-drawer {
             position: fixed;
-            top: 96px;
-            left: 16px;
-            right: 16px;
-            background: rgba(15, 15, 22, 0.95);
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 280px;
+            background: rgba(10, 10, 14, 0.98);
             backdrop-filter: blur(40px);
             -webkit-backdrop-filter: blur(40px);
-            border: 1px solid var(--border-light);
-            border-radius: 24px;
-            padding: 20px;
+            border-right: 1px solid var(--border-light);
+            padding: 24px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            z-index: 199;
-            box-shadow: none;
-            animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            gap: 12px;
+            z-index: 1000;
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
+            animation: slideInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1);
           }
 
           .member-logout-desktop {
