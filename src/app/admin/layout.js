@@ -73,7 +73,7 @@ export default function AdminLayout({ children }) {
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
-  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const searchInputRef = useRef(null);
 
   useEffect(() => {
@@ -105,8 +105,7 @@ export default function AdminLayout({ children }) {
     const handleKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
         e.preventDefault();
-        setIsMobileSearchOpen(true);
-        setTimeout(() => searchInputRef.current?.focus(), 50);
+        searchInputRef.current?.focus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -125,19 +124,37 @@ export default function AdminLayout({ children }) {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
       document.documentElement.style.setProperty('--nav-scroll', `${window.scrollY}px`);
-      
-      if (window.innerWidth <= 768) {
-        const isBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10;
-        if (isBottom) {
-          setIsMobileSearchOpen(true);
-          // Don't auto-focus on mobile to prevent jarring keyboard popup, but show the bar
-        } else if (window.scrollY < document.documentElement.scrollHeight - window.innerHeight - 50) {
-          // Optional: close it when scrolling back up? Let's keep it open until they close it manually or search.
-        }
-      }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    let touchStartY = 0;
+    const handleTouchStart = (e) => {
+      if (window.scrollY <= 0) {
+        touchStartY = e.touches[0].clientY;
+      }
+    };
+    const handleTouchEnd = (e) => {
+      if (window.scrollY <= 0 && touchStartY > 0 && window.innerWidth <= 1024) {
+        const touchY = e.changedTouches[0].clientY;
+        if (touchY - touchStartY > 80) {
+          setMobileSearchOpen(true);
+          setTimeout(() => {
+            const input = document.getElementById('mobile-search-input');
+            if (input) input.focus();
+          }, 100);
+        }
+      }
+      touchStartY = 0;
+    };
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
+    window.addEventListener('touchend', handleTouchEnd);
+    return () => {
+      window.removeEventListener('touchstart', handleTouchStart);
+      window.removeEventListener('touchend', handleTouchEnd);
+    };
   }, []);
 
   useEffect(() => {
@@ -262,6 +279,118 @@ export default function AdminLayout({ children }) {
         </div>
       </aside>
 
+      {/* Mobile Search Overlay */}
+      {mobileSearchOpen && (
+        <div
+          className="animate-fade-in-down"
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 'var(--topbar-height)',
+            background: 'var(--glass-bg)',
+            backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
+            zIndex: 10002,
+            display: 'flex',
+            alignItems: 'center',
+            padding: '0 var(--space-xl)',
+            gap: 12,
+            borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+          }}
+        >
+          <OnlineLogoIcon name="search" size={20} color="var(--text-tertiary)" />
+          <input
+            id="mobile-search-input"
+            type="text"
+            placeholder="Search anything..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onFocus={() => { if (searchQuery.trim()) setShowSearchResults(true); }}
+            onBlur={() => setTimeout(() => setShowSearchResults(false), 200)}
+            style={{
+              flex: 1,
+              background: 'transparent',
+              border: 'none',
+              outline: 'none',
+              color: 'var(--text-primary)',
+              fontSize: 16,
+            }}
+          />
+          <button onClick={() => { setMobileSearchOpen(false); setSearchQuery(''); }}>
+            <OnlineLogoIcon name="x" size={24} color="var(--text-tertiary)" />
+          </button>
+
+          {showSearchResults && (
+            <div
+              className="animate-fade-in-up"
+              style={{
+                position: 'absolute',
+                top: '100%',
+                left: 'var(--space-md)',
+                right: 'var(--space-md)',
+                marginTop: 8,
+                background: 'rgba(25, 25, 30, 0.95)',
+                backdropFilter: 'blur(24px)',
+                WebkitBackdropFilter: 'blur(24px)',
+                border: '1px solid rgba(255, 255, 255, 0.05)',
+                borderRadius: 'var(--radius-md)',
+                boxShadow: 'var(--glass-shadow-lg)',
+                zIndex: 1000,
+                overflow: 'hidden',
+                maxHeight: 400,
+                overflowY: 'auto',
+              }}
+            >
+              {isSearching ? (
+                <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-tertiary)' }}>
+                  <div className="animate-spin" style={{ display: 'inline-block', width: 24, height: 24, border: '2px solid var(--gold)', borderTopColor: 'transparent', borderRadius: '50%' }} />
+                </div>
+              ) : searchResults.length > 0 ? (
+                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  {searchResults.map((result) => (
+                    <button
+                      key={result.id}
+                      onClick={() => {
+                        router.push(result.href);
+                        setMobileSearchOpen(false);
+                        setSearchQuery('');
+                        setShowSearchResults(false);
+                      }}
+                      style={{
+                        padding: '16px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '12px',
+                        background: 'transparent',
+                        border: 'none',
+                        borderBottom: '1px solid rgba(255,255,255,0.05)',
+                        color: 'var(--text-primary)',
+                        textAlign: 'left',
+                        width: '100%'
+                      }}
+                    >
+                      <div style={{ width: 32, height: 32, borderRadius: '8px', background: 'rgba(212, 168, 67, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <OnlineLogoIcon name={result.icon || 'file-text'} size={16} color="var(--gold)" />
+                      </div>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontWeight: 600, fontSize: 14 }}>{result.title}</div>
+                        <div style={{ fontSize: 12, color: 'var(--text-tertiary)' }}>{result.subtitle}</div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-tertiary)', fontSize: 14 }}>
+                  No results found for "{searchQuery}"
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Top Bar */}
       <header className={`topbar ${isScrolled ? 'scrolled' : ''}`} style={{ top: 0 }}>
         <div className="topbar-left">
@@ -307,26 +436,7 @@ export default function AdminLayout({ children }) {
           <h1 className="topbar-title">{currentPage?.label || 'Dashboard'}</h1>
         </div>
         <div className="topbar-right">
-          <div className={`topbar-search ${isMobileSearchOpen ? 'mobile-open-search' : ''}`} style={{ position: 'relative' }}>
-            <style>{`
-              @media (max-width: 768px) {
-                .topbar-search.mobile-open-search {
-                  display: flex !important;
-                  position: fixed;
-                  top: calc(var(--topbar-height) + 8px);
-                  left: 16px;
-                  right: 16px;
-                  min-width: 0;
-                  width: calc(100vw - 32px);
-                  margin: 0;
-                  background: rgba(12, 12, 18, 0.95);
-                  backdrop-filter: blur(24px);
-                  border: 1px solid rgba(255,255,255,0.1);
-                  z-index: 2000;
-                  animation: fadeUpIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-                }
-              }
-            `}</style>
+          <div className="topbar-search" style={{ position: 'relative' }}>
             <span>
               <OnlineLogoIcon name="search" size={16} color="var(--text-tertiary)" />
             </span>
@@ -339,26 +449,6 @@ export default function AdminLayout({ children }) {
               onBlur={() => setTimeout(() => setShowSearchResults(false), 200)}
               style={{ paddingRight: 40 }}
             />
-            {isMobileSearchOpen && (
-              <button
-                className="btn btn-icon"
-                onClick={() => {
-                  setIsMobileSearchOpen(false);
-                  setSearchQuery('');
-                  setShowSearchResults(false);
-                }}
-                style={{
-                  position: 'absolute',
-                  right: 8,
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  background: 'transparent',
-                  padding: 4,
-                }}
-              >
-                <OnlineLogoIcon name="x" size={16} color="var(--text-secondary)" />
-              </button>
-            )}
 
 
             {showSearchResults && (
