@@ -322,6 +322,7 @@ export default function MemberLayout({ children }) {
               top: 50%;
               left: 50%;
               transition: all 0.8s var(--ease-spring);
+              pointer-events: none;
             }
             .mobile-toggle-btn .menu-icon {
               transform: translate(-50%, -50%) rotate(0deg) scale(1);

@@ -141,6 +141,25 @@ export default function AdminLayout({ children }) {
       <style>{`
         body { background-color: var(--bg-primary) !important; }
       `}</style>
+      {/* Sidebar Overlay */}
+      <div
+        className={`mobile-nav-overlay ${sidebarOpen ? 'mobile-open' : ''}`}
+        onClick={() => setSidebarOpen(false)}
+        style={{
+          position: 'fixed',
+          inset: 0,
+          background: 'rgba(0,0,0,0.5)',
+          backdropFilter: 'blur(4px)',
+          WebkitBackdropFilter: 'blur(4px)',
+          zIndex: 98,
+          opacity: sidebarOpen ? 1 : 0,
+          pointerEvents: sidebarOpen ? 'auto' : 'none',
+          transition: 'opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
+        }}
+      />
+      <style>{`
+        @media (min-width: 1025px) { .mobile-nav-overlay { display: none !important; } }
+      `}</style>
       {/* Sidebar */}
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`} style={{ top: 0 }}>
         {/* Brand Avatar */}
@@ -254,6 +273,7 @@ export default function AdminLayout({ children }) {
               top: 50%;
               left: 50%;
               transition: all 0.8s var(--ease-spring);
+              pointer-events: none;
             }
             .sidebar-toggle-btn .menu-icon {
               transform: translate(-50%, -50%) rotate(0deg) scale(1);
