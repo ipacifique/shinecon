@@ -73,6 +73,7 @@ export default function AdminLayout({ children }) {
   const [showSearchResults, setShowSearchResults] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const searchInputRef = useRef(null);
 
   useEffect(() => {
@@ -104,7 +105,8 @@ export default function AdminLayout({ children }) {
     const handleKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
         e.preventDefault();
-        searchInputRef.current?.focus();
+        setIsMobileSearchOpen(true);
+        setTimeout(() => searchInputRef.current?.focus(), 50);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -123,6 +125,16 @@ export default function AdminLayout({ children }) {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
       document.documentElement.style.setProperty('--nav-scroll', `${window.scrollY}px`);
+      
+      if (window.innerWidth <= 768) {
+        const isBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10;
+        if (isBottom) {
+          setIsMobileSearchOpen(true);
+          // Don't auto-focus on mobile to prevent jarring keyboard popup, but show the bar
+        } else if (window.scrollY < document.documentElement.scrollHeight - window.innerHeight - 50) {
+          // Optional: close it when scrolling back up? Let's keep it open until they close it manually or search.
+        }
+      }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -295,7 +307,26 @@ export default function AdminLayout({ children }) {
           <h1 className="topbar-title">{currentPage?.label || 'Dashboard'}</h1>
         </div>
         <div className="topbar-right">
-          <div className="topbar-search" style={{ position: 'relative' }}>
+          <div className={`topbar-search ${isMobileSearchOpen ? 'mobile-open-search' : ''}`} style={{ position: 'relative' }}>
+            <style>{`
+              @media (max-width: 768px) {
+                .topbar-search.mobile-open-search {
+                  display: flex !important;
+                  position: fixed;
+                  top: calc(var(--topbar-height) + 8px);
+                  left: 16px;
+                  right: 16px;
+                  min-width: 0;
+                  width: calc(100vw - 32px);
+                  margin: 0;
+                  background: rgba(12, 12, 18, 0.95);
+                  backdrop-filter: blur(24px);
+                  border: 1px solid rgba(255,255,255,0.1);
+                  z-index: 2000;
+                  animation: fadeUpIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+                }
+              }
+            `}</style>
             <span>
               <OnlineLogoIcon name="search" size={16} color="var(--text-tertiary)" />
             </span>
@@ -308,6 +339,26 @@ export default function AdminLayout({ children }) {
               onBlur={() => setTimeout(() => setShowSearchResults(false), 200)}
               style={{ paddingRight: 40 }}
             />
+            {isMobileSearchOpen && (
+              <button
+                className="btn btn-icon"
+                onClick={() => {
+                  setIsMobileSearchOpen(false);
+                  setSearchQuery('');
+                  setShowSearchResults(false);
+                }}
+                style={{
+                  position: 'absolute',
+                  right: 8,
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'transparent',
+                  padding: 4,
+                }}
+              >
+                <OnlineLogoIcon name="x" size={16} color="var(--text-secondary)" />
+              </button>
+            )}
 
 
             {showSearchResults && (
