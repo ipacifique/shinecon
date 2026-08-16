@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import { useApp } from '@/context/app-context';
 
 export default function ForgotPasswordPage() {
@@ -158,9 +159,11 @@ export default function ForgotPasswordPage() {
           onClick={() => router.push('/')}
           style={{ cursor: 'pointer', margin: '0 auto 12px', width: 48, height: 48 }}
         >
-          <img
+          <Image
             src="/logo.png"
             alt="SM"
+            width={48}
+            height={48}
             style={{ width: '100%', height: '100%', objectFit: 'contain' }}
           />
         </div>

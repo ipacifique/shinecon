@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useApp } from '@/context/app-context';
 import { formatDate } from '@/lib/utils';
 import { OnlineLogoIcon } from '@/components/icons';
@@ -42,7 +42,7 @@ export default function AttendancePage() {
       }, 1500); // Wait 1.5s so the user sees the "Location acquired" animation
       return () => clearTimeout(timer);
     }
-  }, [userLocation, scanning, scanned, scanError]);
+  }, [userLocation, scanning, scanned, scanError, simulateScan]);
 
   const handleOpenScanner = () => {
     if (!selectedEventId) {
@@ -78,7 +78,7 @@ export default function AttendancePage() {
     );
   };
 
-  const simulateScan = async (type) => {
+  const simulateScan = useCallback(async (type) => {
     if (!userLocation) {
       setScanError('Waiting for location coordinates...');
       return;
@@ -161,7 +161,7 @@ export default function AttendancePage() {
       console.error('Check-in error', err);
       setScanError('A network error occurred while checking in.');
     }
-  };
+  }, [userLocation, selectedEventId, matchedEvent, addToast]);
 
   const resetState = () => {
     setScanning(false);

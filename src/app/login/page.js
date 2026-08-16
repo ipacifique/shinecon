@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import { useApp } from '@/context/app-context';
 import { OnlineLogoIcon } from '@/components/icons';
 
@@ -244,9 +245,11 @@ export default function LoginPage() {
 
       <div className="auth-card-custom">
         <div className="auth-logo-custom" onClick={handleLogoClick} style={{ cursor: 'pointer' }}>
-          <img
+          <Image
             src="/logo.png"
             alt="SM"
+            width={48}
+            height={48}
             style={{ width: '100%', height: '100%', objectFit: 'contain' }}
           />
         </div>

@@ -47,6 +47,7 @@ export function OnlineLogoIcon({ name, color = 'D4A843', size = 20, className = 
     : `https://api.iconify.design/lucide:${mappedName}.svg?color=%23${cleanColor}`;
 
   return (
+    // eslint-disable-next-line @next/next/no-img-element
     <img
       src={iconUrl}
       alt={name}

@@ -172,22 +172,15 @@ export default function AdminLayout({ children }) {
       `}</style>
       {/* Sidebar Overlay */}
       <div
-        className={`mobile-nav-overlay ${sidebarOpen ? 'mobile-open' : ''}`}
+        className={`mobile-nav-overlay-base ${sidebarOpen ? 'mobile-open' : ''}`}
         onClick={() => setSidebarOpen(false)}
         style={{
-          position: 'fixed',
-          inset: 0,
-          background: 'rgba(0,0,0,0.5)',
-          backdropFilter: 'blur(4px)',
-          WebkitBackdropFilter: 'blur(4px)',
-          zIndex: 98,
           opacity: sidebarOpen ? 1 : 0,
           pointerEvents: sidebarOpen ? 'auto' : 'none',
-          transition: 'opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       />
       <style>{`
-        @media (min-width: 1025px) { .mobile-nav-overlay { display: none !important; } }
+        @media (min-width: 1025px) { .mobile-nav-overlay-base { display: none !important; } }
       `}</style>
       {/* Sidebar */}
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`} style={{ top: 0 }}>
@@ -208,19 +201,9 @@ export default function AdminLayout({ children }) {
               setSidebarOpen(false);
             }}
             style={{
-              cursor: 'pointer',
-              width: 40,
-              height: 40,
-              fontSize: 18,
               background: user?.photo
                 ? `url("${user.photo}") center/cover`
                 : `url("/logo.png") center/cover`,
-              color: '#fff',
-              borderRadius: '50%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontWeight: 'bold',
             }}
           >
           </div>
@@ -282,23 +265,7 @@ export default function AdminLayout({ children }) {
       {/* Mobile Search Overlay */}
       {mobileSearchOpen && (
         <div
-          className="animate-fade-in-down"
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 'var(--topbar-height)',
-            background: 'var(--glass-bg)',
-            backdropFilter: 'blur(20px)',
-            WebkitBackdropFilter: 'blur(20px)',
-            zIndex: 10002,
-            display: 'flex',
-            alignItems: 'center',
-            padding: '0 var(--space-xl)',
-            gap: 12,
-            borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
-          }}
+          className="mobile-search-overlay-base animate-fade-in-down"
         >
           <OnlineLogoIcon name="search" size={20} color="var(--text-tertiary)" />
           <input
@@ -324,24 +291,7 @@ export default function AdminLayout({ children }) {
 
           {showSearchResults && (
             <div
-              className="animate-fade-in-up"
-              style={{
-                position: 'absolute',
-                top: '100%',
-                left: 'var(--space-md)',
-                right: 'var(--space-md)',
-                marginTop: 8,
-                background: 'rgba(25, 25, 30, 0.95)',
-                backdropFilter: 'blur(24px)',
-                WebkitBackdropFilter: 'blur(24px)',
-                border: '1px solid rgba(255, 255, 255, 0.05)',
-                borderRadius: 'var(--radius-md)',
-                boxShadow: 'var(--glass-shadow-lg)',
-                zIndex: 1000,
-                overflow: 'hidden',
-                maxHeight: 400,
-                overflowY: 'auto',
-              }}
+              className="mobile-search-results-dropdown animate-fade-in-up"
             >
               {isSearching ? (
                 <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-tertiary)' }}>
@@ -352,23 +302,12 @@ export default function AdminLayout({ children }) {
                   {searchResults.map((result) => (
                     <button
                       key={result.id}
+                      className="mobile-search-result-item"
                       onClick={() => {
                         router.push(result.href);
                         setMobileSearchOpen(false);
                         setSearchQuery('');
                         setShowSearchResults(false);
-                      }}
-                      style={{
-                        padding: '16px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '12px',
-                        background: 'transparent',
-                        border: 'none',
-                        borderBottom: '1px solid rgba(255,255,255,0.05)',
-                        color: 'var(--text-primary)',
-                        textAlign: 'left',
-                        width: '100%'
                       }}
                     >
                       <div style={{ width: 32, height: 32, borderRadius: '8px', background: 'rgba(212, 168, 67, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -383,7 +322,7 @@ export default function AdminLayout({ children }) {
                 </div>
               ) : (
                 <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-tertiary)', fontSize: 14 }}>
-                  No results found for "{searchQuery}"
+                  No results found for &quot;{searchQuery}&quot;
                 </div>
               )}
             </div>
@@ -453,24 +392,7 @@ export default function AdminLayout({ children }) {
 
             {showSearchResults && (
               <div
-                className="animate-fade-in-up"
-                style={{
-                  position: 'absolute',
-                  top: '100%',
-                  left: 0,
-                  right: 0,
-                  marginTop: 8,
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  backdropFilter: 'blur(24px)',
-                  WebkitBackdropFilter: 'blur(24px)',
-                  border: 'none',
-                  borderRadius: 'var(--radius-md)',
-                  boxShadow: 'var(--glass-shadow-lg)',
-                  zIndex: 1000,
-                  overflow: 'hidden',
-                  maxHeight: 400,
-                  overflowY: 'auto',
-                }}
+                className="search-results-dropdown animate-fade-in-up"
               >
                 {isSearching ? (
                   <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-tertiary)' }}>
@@ -481,25 +403,13 @@ export default function AdminLayout({ children }) {
                     {searchResults.map((result) => (
                       <button
                         key={`${result.type}-${result.id}`}
+                        className="search-result-item"
                         onMouseDown={(e) => {
                           e.preventDefault();
                           setSearchQuery('');
                           setShowSearchResults(false);
                           router.push(result.url);
                         }}
-                        style={{
-                          display: 'flex',
-                          flexDirection: 'column',
-                          alignItems: 'flex-start',
-                          padding: '12px 16px',
-                          background: 'transparent',
-                          border: 'none',
-                          cursor: 'pointer',
-                          width: '100%',
-                          textAlign: 'left',
-                        }}
-                        onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(212, 168, 67, 0.1)')}
-                        onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                       >
                         <span style={{ fontSize: 10, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 4 }}>{result.type}</span>
                         <span style={{ fontSize: 14, color: 'var(--text-primary)', fontWeight: 500 }}>{result.title}</span>
@@ -537,21 +447,7 @@ export default function AdminLayout({ children }) {
               )}
             </button>
             {showNotifications && (
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 'calc(100% + 8px)',
-                  right: 0,
-                  width: 320,
-                  background: 'var(--card-bg)',
-                  border: 'none',
-                  borderRadius: 'var(--radius-lg)',
-                  boxShadow: 'none',
-                  zIndex: 100,
-                  overflow: 'hidden',
-                  backdropFilter: 'blur(16px)',
-                }}
-              >
+              <div className="notifications-dropdown">
                 <div
                   style={{
                     padding: '16px',

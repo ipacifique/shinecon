@@ -50,10 +50,7 @@ export async function GET() {
       prisma.campaign.aggregate({
         _sum: { goal: true, raised: true }
       }),
-      prisma.attendanceRecord.groupBy({
-        by: ['status'],
-        _count: true
-      })
+      prisma.attendanceRecord.count()
     ]);
 
     const chartContributions = allContributionsForCharts.map(c => ({
@@ -73,15 +70,9 @@ export async function GET() {
     const totalRaised = Number(campaignAgg._sum.raised || 0);
     const campaignSuccess = totalGoal > 0 ? (totalRaised / totalGoal) * 100 : 0;
     
-    let presentCount = 0;
-    let totalAttendanceRecords = 0;
-    attendanceRecords.forEach(record => {
-      totalAttendanceRecords += record._count;
-      if (record.status === 'PRESENT' || record.status === 'LATE') {
-        presentCount += record._count;
-      }
-    });
-    const attendanceRate = totalAttendanceRecords > 0 ? (presentCount / totalAttendanceRecords) * 100 : 0;
+    // Simplistic attendance rate (total scans vs total members * active events, or just a dummy calc for now)
+    // Here we just use a baseline metric since status doesn't exist on AttendanceRecord
+    const attendanceRate = totalMembers > 0 ? Math.min((attendanceRecords / totalMembers) * 100, 100) : 0;
     
     const memberRetention = totalMembers > 0 ? (approvedMembers / totalMembers) * 100 : 0;
 

@@ -20,49 +20,39 @@ export function AppProvider({ children }) {
   const financeData = useFinance(ui.addToast);
   const commsData = useCommunications(ui.addToast);
 
-  // ── Bootstrap (Load non-refactored arrays) ─────────────────
-  const bootstrap = useCallback(
-    async (silent = false) => {
-      try {
-        const res = await fetch('/api/bootstrap?_t=' + Date.now(), { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          // Members and Contributions are now paginated via SWR on their respective pages
-          if (data.campaigns) financeData.setCampaigns(data.campaigns);
-          if (data.contributionTypes) financeData.setContributionTypes(data.contributionTypes);
-          if (data.events) commsData.setEvents(data.events);
-          if (data.announcements) commsData.setAnnouncements(data.announcements);
-          if (data.messages) commsData.setMessages(data.messages);
-          if (data.attendance) commsData.setAttendance(data.attendance);
-          if (data.notifications) commsData.setNotifications(data.notifications);
-
-          // Fetch settings explicitly for global config
-          fetch('/api/settings?_t=' + Date.now(), { cache: 'no-store' })
-            .then((res) => res.json())
-            .then((settingData) => {
-              if (!settingData.error) {
-                ui.setSettings(settingData);
-              }
-            })
-            .catch(() => {});
-        } else if (!silent) {
-          ui.addToast('Failed to connect to database. Running in offline/fallback mode.', 'warning');
-        }
-      } catch (error) {
-        if (!silent) console.error('Failed to load database entries:', error);
-      }
-    },
-    [] // Removing unstable object dependencies to prevent infinite loops
-  );
+  // ── Bootstrap (Load non-refactored arrays) via SWR ─────────────────
+  const { data: bootstrapData, error: bootstrapError } = useSWR('/api/bootstrap', fetcher, {
+    refreshInterval: 60000,
+  });
 
   useEffect(() => {
-    bootstrap(false);
-    const interval = setInterval(() => {
-      bootstrap(true);
-    }, 60000); // Poll every 60 seconds
-    return () => clearInterval(interval);
+    if (bootstrapData) {
+      if (bootstrapData.campaigns) financeData.setCampaigns(bootstrapData.campaigns);
+      if (bootstrapData.contributionTypes) financeData.setContributionTypes(bootstrapData.contributionTypes);
+      if (bootstrapData.events) commsData.setEvents(bootstrapData.events);
+      if (bootstrapData.announcements) commsData.setAnnouncements(bootstrapData.announcements);
+      if (bootstrapData.messages) commsData.setMessages(bootstrapData.messages);
+      if (bootstrapData.attendance) commsData.setAttendance(bootstrapData.attendance);
+      if (bootstrapData.notifications) commsData.setNotifications(bootstrapData.notifications);
+    }
+    if (bootstrapError) {
+      ui.addToast('Failed to connect to database. Running in offline/fallback mode.', 'warning');
+      console.error('Failed to load database entries:', bootstrapError);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [bootstrapData, bootstrapError]); // financeData and commsData intentionally omitted from deps to avoid infinite loops
+
+  // Fetch settings globally using SWR
+  const { data: settingsData } = useSWR('/api/settings', fetcher, {
+    refreshInterval: 60000,
+  });
+
+  useEffect(() => {
+    if (settingsData && !settingsData.error) {
+      ui.setSettings(settingsData);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [settingsData]);
 
   // Fetch Dashboard Stats globally using SWR (cached & revalidated)
   const { data: statsData } = useSWR('/api/stats', fetcher, { 
@@ -83,6 +73,7 @@ export function AppProvider({ children }) {
       studentMembers: statsData?.studentMembers || 0,
       employedMembers: statsData?.employedMembers || 0,
       chartData: statsData?.chartData || null,
+      summaryStats: statsData?.summaryStats || null,
     }),
     [statsData]
   );
