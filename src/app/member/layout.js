@@ -219,7 +219,7 @@ export default function MemberLayout({ children }) {
             flex-direction: column;
             gap: 12px;
             z-index: 1000;
-            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
+            box-shadow: none;
             transform: translateX(-100%);
             transition: transform 0.8s var(--ease-spring);
           }
