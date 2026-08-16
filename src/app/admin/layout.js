@@ -235,18 +235,43 @@ export default function AdminLayout({ children }) {
       <header className={`topbar ${isScrolled ? 'scrolled' : ''}`} style={{ top: 0 }}>
         <div className="topbar-left">
           <button
-            className="btn btn-icon"
+            className={`btn btn-icon sidebar-toggle-btn ${sidebarOpen ? 'open' : ''}`}
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            style={{ display: 'none', zIndex: 10001 }}
+            style={{ display: 'none', zIndex: 10001, position: 'relative', width: 40, height: 40 }}
             id="sidebar-toggle"
           >
-            {sidebarOpen ? (
-              <OnlineLogoIcon name="x" size={24} />
-            ) : (
+            <div className="toggle-icon menu-icon">
               <OnlineLogoIcon name="menu" size={24} />
-            )}
+            </div>
+            <div className="toggle-icon close-icon">
+              <OnlineLogoIcon name="x" size={24} />
+            </div>
           </button>
-          <style>{`@media (max-width: 1024px) { #sidebar-toggle { display: flex !important; } }`}</style>
+          <style>{`
+            @media (max-width: 1024px) { #sidebar-toggle { display: flex !important; } }
+            .sidebar-toggle-btn .toggle-icon {
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transition: all 0.8s var(--ease-spring);
+            }
+            .sidebar-toggle-btn .menu-icon {
+              transform: translate(-50%, -50%) rotate(0deg) scale(1);
+              opacity: 1;
+            }
+            .sidebar-toggle-btn .close-icon {
+              transform: translate(-50%, -50%) rotate(-90deg) scale(0);
+              opacity: 0;
+            }
+            .sidebar-toggle-btn.open .menu-icon {
+              transform: translate(-50%, -50%) rotate(90deg) scale(0);
+              opacity: 0;
+            }
+            .sidebar-toggle-btn.open .close-icon {
+              transform: translate(-50%, -50%) rotate(0deg) scale(1);
+              opacity: 1;
+            }
+          `}</style>
           <h1 className="topbar-title">{currentPage?.label || 'Dashboard'}</h1>
         </div>
         <div className="topbar-right">

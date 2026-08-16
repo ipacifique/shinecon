@@ -305,15 +305,41 @@ export default function MemberLayout({ children }) {
           >
           </div>
           <button
-            className="btn btn-secondary btn-icon mobile-toggle-btn"
+            className={`btn btn-secondary btn-icon mobile-toggle-btn ${mobileMenuOpen ? 'open' : ''}`}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            style={{ position: 'relative', width: 36, height: 36, padding: 0 }}
           >
-            {mobileMenuOpen ? (
-              <OnlineLogoIcon name="x" size={20} />
-            ) : (
+            <div className="toggle-icon menu-icon">
               <OnlineLogoIcon name="menu" size={20} />
-            )}
+            </div>
+            <div className="toggle-icon close-icon">
+              <OnlineLogoIcon name="x" size={20} />
+            </div>
           </button>
+          <style>{`
+            .mobile-toggle-btn .toggle-icon {
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transition: all 0.8s var(--ease-spring);
+            }
+            .mobile-toggle-btn .menu-icon {
+              transform: translate(-50%, -50%) rotate(0deg) scale(1);
+              opacity: 1;
+            }
+            .mobile-toggle-btn .close-icon {
+              transform: translate(-50%, -50%) rotate(-90deg) scale(0);
+              opacity: 0;
+            }
+            .mobile-toggle-btn.open .menu-icon {
+              transform: translate(-50%, -50%) rotate(90deg) scale(0);
+              opacity: 0;
+            }
+            .mobile-toggle-btn.open .close-icon {
+              transform: translate(-50%, -50%) rotate(0deg) scale(1);
+              opacity: 1;
+            }
+          `}</style>
         </div>
 
         {/* Desktop Nav Links */}
