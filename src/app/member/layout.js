@@ -349,42 +349,46 @@ export default function MemberLayout({ children }) {
             }}
           >
             <div
-              style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }}
-              onClick={() => {
-                router.push('/member/profile');
-                setMobileMenuOpen(false);
-              }}
-              title="View Profile"
+              style={{ display: 'flex', alignItems: 'center', gap: '12px' }}
             >
-              <div
-                className="avatar-circle"
-                style={{
-                  width: 32,
-                  height: 32,
-                  fontSize: 14,
-                  background: user?.photo
-                    ? `url("${user.photo}") center/cover`
-                    : `url("/logo.png") center/cover`,
-                  color: '#fff',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: 'bold',
-                }}
+              <button
+                className="btn btn-secondary btn-icon"
+                onClick={() => setMobileMenuOpen(false)}
+                style={{ width: 36, height: 36, background: 'transparent', border: 'none', padding: 0 }}
               >
+                <OnlineLogoIcon name="menu" size={24} />
+              </button>
+              <div
+                style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }}
+                onClick={() => {
+                  router.push('/member/profile');
+                  setMobileMenuOpen(false);
+                }}
+                title="View Profile"
+              >
+                <div
+                  className="avatar-circle"
+                  style={{
+                    width: 32,
+                    height: 32,
+                    fontSize: 14,
+                    background: user?.photo
+                      ? `url("${user.photo}") center/cover`
+                      : `url("/logo.png") center/cover`,
+                    color: '#fff',
+                    borderRadius: '50%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontWeight: 'bold',
+                  }}
+                >
+                </div>
+                <span style={{ fontWeight: 700, fontSize: '1.1rem' }}>
+                  {settings?.['branding.ministryName'] || 'Shining Ministries'}
+                </span>
               </div>
-              <span style={{ fontWeight: 700, fontSize: '1.1rem' }}>
-                {settings?.['branding.ministryName'] || 'Shining Ministries'}
-              </span>
             </div>
-            <button
-              className="btn btn-secondary btn-icon"
-              onClick={() => setMobileMenuOpen(false)}
-              style={{ width: 36, height: 36, background: 'transparent', border: 'none' }}
-            >
-              <OnlineLogoIcon name="x" size={20} />
-            </button>
           </div>
           {NAV_ITEMS.map((item) => (
             <button
