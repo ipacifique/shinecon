@@ -34,16 +34,6 @@ export default function AttendancePage() {
   const selectedAttendanceEvent = attendance.find((e) => e.id === selectedEventId);
   const matchedEvent = events.find((e) => e.title === selectedAttendanceEvent?.event);
 
-  // Auto-verify attendance once location is acquired
-  useEffect(() => {
-    if (userLocation && scanning && !scanned && !scanError) {
-      const timer = setTimeout(() => {
-        simulateScan('valid');
-      }, 1500); // Wait 1.5s so the user sees the "Location acquired" animation
-      return () => clearTimeout(timer);
-    }
-  }, [userLocation, scanning, scanned, scanError, simulateScan]);
-
   const handleOpenScanner = () => {
     if (!selectedEventId) {
       addToast('Please select an event first', 'warning');
@@ -162,6 +152,16 @@ export default function AttendancePage() {
       setScanError('A network error occurred while checking in.');
     }
   }, [userLocation, selectedEventId, matchedEvent, addToast]);
+
+  // Auto-verify attendance once location is acquired
+  useEffect(() => {
+    if (userLocation && scanning && !scanned && !scanError) {
+      const timer = setTimeout(() => {
+        simulateScan('valid');
+      }, 1500); // Wait 1.5s so the user sees the "Location acquired" animation
+      return () => clearTimeout(timer);
+    }
+  }, [userLocation, scanning, scanned, scanError, simulateScan]);
 
   const resetState = () => {
     setScanning(false);
