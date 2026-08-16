@@ -76,8 +76,10 @@ export default function MemberLayout({ children }) {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: transparent;
-            border-bottom: none;
+            background: rgba(12, 12, 18, 0.5);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid transparent;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
           }
 
@@ -96,10 +98,9 @@ export default function MemberLayout({ children }) {
           }
 
           .member-top-nav.scrolled {
-            background: rgba(12, 12, 18, 0.65);
-            backdrop-filter: blur(40px);
-            -webkit-backdrop-filter: blur(40px);
-            box-shadow: none;
+            background: rgba(12, 12, 18, 0.7);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
           }
 
           .member-top-nav.scrolled::after {
