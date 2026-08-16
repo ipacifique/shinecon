@@ -68,9 +68,37 @@ export default function AdminLayout({ children }) {
     settings,
   } = useApp();
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState([]);
+  const [isSearching, setIsSearching] = useState(false);
+  const [showSearchResults, setShowSearchResults] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const searchInputRef = useRef(null);
+
+  useEffect(() => {
+    if (!searchQuery.trim()) {
+      setSearchResults([]);
+      setShowSearchResults(false);
+      return;
+    }
+
+    setShowSearchResults(true);
+    setIsSearching(true);
+
+    const debounceId = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/search?q=${encodeURIComponent(searchQuery)}`);
+        const data = await res.json();
+        setSearchResults(data.results || []);
+      } catch (err) {
+        console.error('Search error:', err);
+      } finally {
+        setIsSearching(false);
+      }
+    }, 300);
+
+    return () => clearTimeout(debounceId);
+  }, [searchQuery]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -219,7 +247,7 @@ export default function AdminLayout({ children }) {
           <h1 className="topbar-title">{currentPage?.label || 'Dashboard'}</h1>
         </div>
         <div className="topbar-right">
-          <div className="topbar-search">
+          <div className="topbar-search" style={{ position: 'relative' }}>
             <span>
               <OnlineLogoIcon name="search" size={16} color="var(--text-tertiary)" />
             </span>
@@ -228,11 +256,76 @@ export default function AdminLayout({ children }) {
               placeholder={t('search', language)}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              onFocus={() => { if (searchQuery.trim()) setShowSearchResults(true); }}
+              onBlur={() => setTimeout(() => setShowSearchResults(false), 200)}
               style={{ paddingRight: 40 }}
             />
             <div style={{ position: 'absolute', right: 12, pointerEvents: 'none', display: 'flex', alignItems: 'center' }}>
-              <kbd style={{ fontSize: 10, padding: '2px 4px', background: 'rgba(255,255,255,0.1)', borderRadius: 4, color: 'var(--text-tertiary)', fontFamily: 'monospace' }}></kbd>
+              <kbd style={{ fontSize: 10, padding: '2px 4px', background: 'rgba(255,255,255,0.1)', borderRadius: 4, color: 'var(--text-tertiary)', fontFamily: 'monospace' }}>⌘K</kbd>
             </div>
+
+            {showSearchResults && (
+              <div
+                className="animate-fade-in-up"
+                style={{
+                  position: 'absolute',
+                  top: '100%',
+                  left: 0,
+                  right: 0,
+                  marginTop: 8,
+                  background: 'var(--glass-bg-heavy)',
+                  backdropFilter: 'blur(24px)',
+                  border: '1px solid var(--border-medium)',
+                  borderRadius: 'var(--radius-md)',
+                  boxShadow: 'var(--glass-shadow-lg)',
+                  zIndex: 1000,
+                  overflow: 'hidden',
+                  maxHeight: 400,
+                  overflowY: 'auto',
+                }}
+              >
+                {isSearching ? (
+                  <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-tertiary)' }}>
+                    <div className="animate-spin" style={{ display: 'inline-block', width: 24, height: 24, border: '2px solid var(--gold)', borderTopColor: 'transparent', borderRadius: '50%' }} />
+                  </div>
+                ) : searchResults.length > 0 ? (
+                  <div style={{ display: 'flex', flexDirection: 'column' }}>
+                    {searchResults.map((result) => (
+                      <button
+                        key={`${result.type}-${result.id}`}
+                        onClick={() => {
+                          setSearchQuery('');
+                          setShowSearchResults(false);
+                          router.push(result.url);
+                        }}
+                        style={{
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'flex-start',
+                          padding: '12px 16px',
+                          background: 'transparent',
+                          border: 'none',
+                          borderBottom: '1px solid rgba(255,255,255,0.05)',
+                          cursor: 'pointer',
+                          width: '100%',
+                          textAlign: 'left',
+                        }}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(212, 168, 67, 0.1)')}
+                        onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
+                      >
+                        <span style={{ fontSize: 10, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 4 }}>{result.type}</span>
+                        <span style={{ fontSize: 14, color: 'var(--text-primary)', fontWeight: 500 }}>{result.title}</span>
+                        <span style={{ fontSize: 12, color: 'var(--text-tertiary)', marginTop: 2 }}>{result.subtitle}</span>
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-tertiary)', fontSize: 14 }}>
+                    No results found for &quot;{searchQuery}&quot;
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           <div style={{ position: 'relative' }}>
