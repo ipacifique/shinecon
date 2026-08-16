@@ -237,10 +237,14 @@ export default function AdminLayout({ children }) {
           <button
             className="btn btn-icon"
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            style={{ display: 'none' }}
+            style={{ display: 'none', zIndex: 10001 }}
             id="sidebar-toggle"
           >
-            <OnlineLogoIcon name="menu" size={24} />
+            {sidebarOpen ? (
+              <OnlineLogoIcon name="x" size={24} />
+            ) : (
+              <OnlineLogoIcon name="menu" size={24} />
+            )}
           </button>
           <style>{`@media (max-width: 1024px) { #sidebar-toggle { display: flex !important; } }`}</style>
           <h1 className="topbar-title">{currentPage?.label || 'Dashboard'}</h1>

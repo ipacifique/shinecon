@@ -214,11 +214,11 @@ export default function MemberLayout({ children }) {
             backdrop-filter: blur(40px);
             -webkit-backdrop-filter: blur(40px);
             border-right: none;
-            padding: 24px;
+            padding: 104px 24px 24px 24px;
             display: flex;
             flex-direction: column;
             gap: 12px;
-            z-index: 1000;
+            z-index: 199;
             box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
             transform: translateX(-100%);
             transition: transform 0.8s var(--ease-spring);
@@ -306,9 +306,13 @@ export default function MemberLayout({ children }) {
           </div>
           <button
             className="btn btn-secondary btn-icon mobile-toggle-btn"
-            onClick={() => setMobileMenuOpen(true)}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            <OnlineLogoIcon name="menu" size={20} />
+            {mobileMenuOpen ? (
+              <OnlineLogoIcon name="x" size={20} />
+            ) : (
+              <OnlineLogoIcon name="menu" size={20} />
+            )}
           </button>
         </div>
 
@@ -339,57 +343,6 @@ export default function MemberLayout({ children }) {
           onClick={() => setMobileMenuOpen(false)}
         />
         <div className={`mobile-nav-drawer ${mobileMenuOpen ? 'mobile-open' : ''}`}>
-          <div
-            className="drawer-header"
-            style={{
-              padding: '24px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
-            <div
-              style={{ display: 'flex', alignItems: 'center', gap: '12px' }}
-            >
-              <button
-                className="btn btn-secondary btn-icon"
-                onClick={() => setMobileMenuOpen(false)}
-                style={{ width: 36, height: 36, background: 'transparent', border: 'none', padding: 0 }}
-              >
-                <OnlineLogoIcon name="menu" size={24} />
-              </button>
-              <div
-                style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }}
-                onClick={() => {
-                  router.push('/member/profile');
-                  setMobileMenuOpen(false);
-                }}
-                title="View Profile"
-              >
-                <div
-                  className="avatar-circle"
-                  style={{
-                    width: 32,
-                    height: 32,
-                    fontSize: 14,
-                    background: user?.photo
-                      ? `url("${user.photo}") center/cover`
-                      : `url("/logo.png") center/cover`,
-                    color: '#fff',
-                    borderRadius: '50%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontWeight: 'bold',
-                  }}
-                >
-                </div>
-                <span style={{ fontWeight: 700, fontSize: '1.1rem' }}>
-                  {settings?.['branding.ministryName'] || 'Shining Ministries'}
-                </span>
-              </div>
-            </div>
-          </div>
           {NAV_ITEMS.map((item) => (
             <button
               key={item.href}
