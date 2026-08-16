@@ -260,9 +260,7 @@ export default function AdminLayout({ children }) {
               onBlur={() => setTimeout(() => setShowSearchResults(false), 200)}
               style={{ paddingRight: 40 }}
             />
-            <div style={{ position: 'absolute', right: 12, pointerEvents: 'none', display: 'flex', alignItems: 'center' }}>
-              <kbd style={{ fontSize: 10, padding: '2px 4px', background: 'rgba(255,255,255,0.1)', borderRadius: 4, color: 'var(--text-tertiary)', fontFamily: 'monospace' }}></kbd>
-            </div>
+
 
             {showSearchResults && (
               <div
