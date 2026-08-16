@@ -1,19 +1,21 @@
 'use client';
-import {
-  getMonthlyContributionData,
-  getAttendanceTrend,
-  getMemberGrowth,
-  getContributionByCategory,
-} from '@/lib/utils';
 import { useApp } from '@/context/app-context';
 import { OnlineLogoIcon } from '@/components/icons';
+import { formatCurrency } from '@/lib/utils';
 
 export default function AnalyticsPage() {
-  const { stats, members, contributions, contributionTypes } = useApp();
+  const { stats } = useApp();
 
-  const MONTHLY_CONTRIBUTION_DATA = getMonthlyContributionData(contributions);
-  const MEMBER_GROWTH_DATA = getMemberGrowth(members);
-  const CONTRIBUTION_BY_CATEGORY_DATA = getContributionByCategory(contributions, contributionTypes);
+  if (!stats?.chartData || !stats?.summaryStats) {
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '50vh' }}>
+        <div className="animate-spin" style={{ display: 'inline-block', width: 40, height: 40, border: '3px solid var(--gold)', borderTopColor: 'transparent', borderRadius: '50%' }} />
+      </div>
+    );
+  }
+
+  const { monthlyContributions, memberGrowth, contributionByCategory } = stats.chartData;
+  const { avgContribution, attendanceRate, campaignSuccess, memberRetention } = stats.summaryStats;
 
   return (
     <div>
@@ -47,10 +49,10 @@ export default function AnalyticsPage() {
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 16, height: 200 }}>
-          {MONTHLY_CONTRIBUTION_DATA.labels.map((label, i) => {
-            const maxVal = Math.max(...MONTHLY_CONTRIBUTION_DATA.local, 1);
-            const height = (MONTHLY_CONTRIBUTION_DATA.local[i] / maxVal) * 100;
-            const isLast = i === MONTHLY_CONTRIBUTION_DATA.labels.length - 1;
+          {monthlyContributions.labels.map((label, i) => {
+            const maxVal = Math.max(...monthlyContributions.local, 1);
+            const height = (monthlyContributions.local[i] / maxVal) * 100;
+            const isLast = i === monthlyContributions.labels.length - 1;
             return (
               <div
                 key={label}
@@ -69,7 +71,7 @@ export default function AnalyticsPage() {
                     color: 'var(--text-secondary)',
                   }}
                 >
-                  {(MONTHLY_CONTRIBUTION_DATA.local[i] / 1000).toFixed(0)}K
+                  {(monthlyContributions.local[i] / 1000).toFixed(0)}K
                 </span>
                 <div
                   style={{
@@ -115,20 +117,20 @@ export default function AnalyticsPage() {
             Contribution Categories
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
-            {CONTRIBUTION_BY_CATEGORY_DATA.labels.map((label, i) => (
+            {contributionByCategory.labels.map((label, i) => (
               <div key={label}>
                 <div className="flex-between" style={{ marginBottom: 4 }}>
                   <span style={{ fontSize: 'var(--text-sm)', fontWeight: 500 }}>{label}</span>
                   <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>
-                    {CONTRIBUTION_BY_CATEGORY_DATA.data[i]}%
+                    {contributionByCategory.data[i]}%
                   </span>
                 </div>
                 <div className="progress-bar" style={{ height: 6 }}>
                   <div
                     className="progress-bar-fill"
                     style={{
-                      width: `${CONTRIBUTION_BY_CATEGORY_DATA.data[i]}%`,
-                      background: CONTRIBUTION_BY_CATEGORY_DATA.colors[i],
+                      width: `${contributionByCategory.data[i]}%`,
+                      background: contributionByCategory.colors[i],
                     }}
                   />
                 </div>
@@ -160,7 +162,7 @@ export default function AnalyticsPage() {
                 </linearGradient>
               </defs>
               {(() => {
-                const data = MEMBER_GROWTH_DATA.data;
+                const data = memberGrowth.data;
                 const max = Math.max(...data, 1) * 1.15;
                 const pts = data
                   .map((v, i) => `${(i / (data.length - 1)) * 700},${170 - (v / max) * 160}`)
@@ -204,7 +206,7 @@ export default function AnalyticsPage() {
             </svg>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4 }}>
-            {MEMBER_GROWTH_DATA.labels.map((l) => (
+            {memberGrowth.labels.map((l) => (
               <span key={l} style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>
                 {l}
               </span>
@@ -217,19 +219,29 @@ export default function AnalyticsPage() {
       <div className="grid grid-4 animate-fade-in-up stagger-4">
         {[
           {
-            label: 'Avg Contribution (RWF)',
-            value: '3,571 RWF',
+            label: 'Avg Contribution',
+            value: formatCurrency(avgContribution, 'RWF'),
             icon: 'bar-chart-2',
             color: 'var(--gold)',
           },
           {
             label: 'Attendance Rate',
-            value: '81.2%',
+            value: `${attendanceRate.toFixed(1)}%`,
             icon: 'clipboard-list',
             color: 'var(--emerald)',
           },
-          { label: 'Campaign Success', value: '87%', icon: 'target', color: 'var(--royal-blue)' },
-          { label: 'Member Retention', value: '94.3%', icon: 'gem', color: 'var(--amber)' },
+          { 
+            label: 'Campaign Success', 
+            value: `${campaignSuccess.toFixed(0)}%`, 
+            icon: 'target', 
+            color: 'var(--royal-blue)' 
+          },
+          { 
+            label: 'Member Retention', 
+            value: `${memberRetention.toFixed(1)}%`, 
+            icon: 'gem', 
+            color: 'var(--amber)' 
+          },
         ].map((s) => (
           <div
             key={s.label}
@@ -237,7 +249,7 @@ export default function AnalyticsPage() {
             style={{ padding: 'var(--space-lg)', textAlign: 'center' }}
           >
             <span style={{ display: 'block', marginBottom: 'var(--space-sm)' }}>
-              <OnlineLogoIcon name={s.icon} size={32} />
+              <OnlineLogoIcon name={s.icon} size={32} color={s.color} />
             </span>
             <p
               style={{
