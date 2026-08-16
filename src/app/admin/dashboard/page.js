@@ -95,11 +95,11 @@ export default function AdminDashboard() {
       {/* KPI Big Clear Cards */}
       <div className="grid grid-3" style={{ gap: 20 }}>
         {kpis.map((kpi, i) => (
-          <Link
+          <div
             key={kpi.label}
-            href={kpi.href}
+            onClick={() => router.push(kpi.href)}
             className="glass-card admin-hero-card"
-            style={{ animationDelay: `${i * 0.1}s`, textDecoration: 'none', display: 'block' }}
+            style={{ animationDelay: `${i * 0.1}s`, display: 'block' }}
           >
             <div
               style={{
@@ -162,17 +162,17 @@ export default function AdminDashboard() {
                 {kpi.label}
               </div>
             </div>
-          </Link>
+          </div>
         ))}
       </div>
 
       {/* Charts Row */}
       <div className="grid grid-2" style={{ gap: 20 }}>
         {/* Contribution Trend */}
-        <Link
-          href="/admin/contributions"
+        <div
+          onClick={() => router.push('/admin/contributions')}
           className="glass-card admin-hero-card"
-          style={{ animationDelay: '0.3s', textDecoration: 'none', display: 'block' }}
+          style={{ animationDelay: '0.3s', display: 'block' }}
         >
           <div className="flex-between" style={{ marginBottom: 20 }}>
             <h3
@@ -222,13 +222,13 @@ export default function AdminDashboard() {
               );
             })}
           </div>
-        </Link>
+        </div>
 
         {/* Member Growth Chart */}
-        <Link
-          href="/admin/members"
+        <div
+          onClick={() => router.push('/admin/members')}
           className="glass-card admin-hero-card"
-          style={{ animationDelay: '0.4s', textDecoration: 'none', display: 'block' }}
+          style={{ animationDelay: '0.4s', display: 'block' }}
         >
           <div className="flex-between" style={{ marginBottom: 20 }}>
             <h3
@@ -304,7 +304,7 @@ export default function AdminDashboard() {
               ))}
             </div>
           </div>
-        </Link>
+        </div>
       </div>
 
       {/* Upcoming Events (Horizontal Scroll Row) */}
@@ -333,13 +333,12 @@ export default function AdminDashboard() {
           {events.map((event, i) => {
             const d = new Date(event.date);
             return (
-              <Link
+              <div
                 key={event.id}
-                href="/admin/events"
+                onClick={() => router.push('/admin/events')}
                 className="glass-card admin-scroll-card"
                 style={{
                   animationDelay: `${0.4 + i * 0.1}s`,
-                  textDecoration: 'none',
                   display: 'block',
                 }}
               >
@@ -364,7 +363,7 @@ export default function AdminDashboard() {
                 >
                   Event Details
                 </div>
-              </Link>
+              </div>
             );
           })}
         </div>
