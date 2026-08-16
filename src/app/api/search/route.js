@@ -1,15 +1,8 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { getServerSession } from '@/lib/auth';
 
 export async function GET(request) {
   try {
-    const session = await getServerSession();
-    
-    // Minimal auth check to ensure only authenticated users can search
-    if (!session || !session.user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
 
     const { searchParams } = new URL(request.url);
     const query = searchParams.get('q');
