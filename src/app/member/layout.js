@@ -213,7 +213,7 @@ export default function MemberLayout({ children }) {
             background: rgba(10, 10, 14, 0.98);
             backdrop-filter: blur(40px);
             -webkit-backdrop-filter: blur(40px);
-            border-right: 1px solid var(--border-light);
+            border-right: none;
             padding: 24px;
             display: flex;
             flex-direction: column;
@@ -308,6 +308,12 @@ export default function MemberLayout({ children }) {
           >
             {!user?.photo && <IconUser size={18} />}
           </div>
+          <span 
+            className="brand-app-name"
+            style={{ fontWeight: 700, fontSize: '1.1rem', whiteSpace: 'nowrap' }}
+          >
+            {settings?.['branding.ministryName'] || 'Shining Ministries'}
+          </span>
           <button
             className="btn btn-secondary btn-icon mobile-toggle-btn"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
