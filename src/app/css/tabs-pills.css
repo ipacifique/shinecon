@@ -6,7 +6,16 @@
   border-radius: var(--radius-full);
   padding: 4px;
   width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
   border: none;
+  position: relative;
+  z-index: 10;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab-container::-webkit-scrollbar {
+  display: none;
 }
 
 .tab-btn {

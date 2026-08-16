@@ -60,6 +60,8 @@ export default function AdminDashboard() {
           padding: 24px;
           cursor: pointer;
           animation: fadeUpIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+          position: relative;
+          z-index: 10;
         }
 
         .scroll-admin-row {
@@ -85,6 +87,8 @@ export default function AdminDashboard() {
           padding: 20px;
           cursor: pointer;
           animation: fadeUpIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+          position: relative;
+          z-index: 10;
         }
       `}</style>
 
