@@ -13,8 +13,8 @@
   flex-direction: column;
   z-index: var(--z-sticky);
   transition:
-    width var(--duration-normal) var(--ease-out),
-    transform var(--duration-normal) var(--ease-out);
+    width 0.8s var(--ease-spring),
+    transform 0.8s var(--ease-spring);
   overflow-y: auto;
   overflow-x: hidden;
 }
