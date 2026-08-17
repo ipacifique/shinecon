@@ -73,7 +73,7 @@ model MemberProfile {
   userId        String         @unique
   fullName      String
   phone         String
-  photoUrl      String?
+  photoUrl      String?        @default("/logo.png")
   memberType    MemberType     @default(LOCAL)
   employment    Employment     @default(EMPLOYED)
   approvalStatus ApprovalStatus @default(PENDING)
