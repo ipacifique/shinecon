@@ -126,3 +126,7 @@
   gap: 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
+.mobile-profile-pic { display: none !important; }
+@media (max-width: 1024px) {
+  .mobile-profile-pic { display: flex !important; }
+}

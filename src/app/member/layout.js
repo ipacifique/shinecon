@@ -62,31 +62,6 @@ export default function MemberLayout({ children }) {
       <header className={`member-top-nav ${isScrolled ? 'scrolled' : ''}`}>
 
         <div className="member-brand">
-          <div
-            className="avatar-circle avatar-circle-brand"
-            onClick={() => router.push('/member/profile')}
-            title="View Profile"
-            style={{
-              width: 32,
-              height: 32,
-              fontSize: 14,
-              cursor: 'pointer',
-              background: user?.photo
-                ? `url("${user.photo}") center/cover`
-                : `url("/logo.png") center/cover`,
-              border: 'none',
-              transition: 'border-color 0.2s',
-              color: '#fff',
-              borderRadius: '50%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontWeight: 'bold',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#D4A843')}
-            onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'transparent')}
-          >
-          </div>
           <button
             className={`btn btn-secondary btn-icon mobile-toggle-btn ${mobileMenuOpen ? 'open' : ''}`}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -118,7 +93,32 @@ export default function MemberLayout({ children }) {
         </nav>
 
         {/* Right Actions */}
-        <div className="member-nav-right"></div>
+        <div className="member-nav-right">
+          <div
+            className="avatar-circle"
+            onClick={() => router.push('/member/profile')}
+            title="View Profile"
+            style={{
+              width: 32,
+              height: 32,
+              fontSize: 14,
+              cursor: 'pointer',
+              background: user?.photo
+                ? `url("${user.photo}") center/cover`
+                : `url("/logo.png") center/cover`,
+              border: 'none',
+              transition: 'border-color 0.2s',
+              color: '#fff',
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontWeight: 'bold',
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#D4A843')}
+            onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'transparent')}
+          />
+        </div>
       </header>
 
       {/* Mobile Drawer */}
