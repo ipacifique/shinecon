@@ -426,7 +426,7 @@ export default function AdminLayout({ children }) {
             )}
           </div>
 
-          <div style={{ position: 'relative' }}>
+          <div className="hide-on-mobile" style={{ position: 'relative' }}>
             <button
               className="btn btn-icon"
               onClick={() => setShowNotifications(!showNotifications)}
@@ -515,20 +515,20 @@ export default function AdminLayout({ children }) {
                 </div>
               </div>
             )}
-            
-            <div
-              className="avatar-circle mobile-profile-pic"
-              onClick={() => router.push('/admin/settings')}
-              style={{
-                width: 36,
-                height: 36,
-                background: user?.photo
-                  ? `url("${user.photo}") center/cover`
-                  : `url("/logo.png") center/cover`,
-                marginLeft: 12,
-              }}
-            />
           </div>
+            
+          <div
+            className="avatar-circle mobile-profile-pic"
+            onClick={() => router.push('/admin/settings')}
+            style={{
+              width: 36,
+              height: 36,
+              background: user?.photo
+                ? `url("${user.photo}") center/cover`
+                : `url("/logo.png") center/cover`,
+              marginLeft: 12,
+            }}
+          />
         </div>
       </header>
 

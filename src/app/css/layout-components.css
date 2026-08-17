@@ -129,4 +129,5 @@
 .mobile-profile-pic { display: none !important; }
 @media (max-width: 1024px) {
   .mobile-profile-pic { display: flex !important; }
+  .hide-on-mobile { display: none !important; }
 }
