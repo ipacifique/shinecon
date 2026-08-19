@@ -145,7 +145,7 @@ export default function LoginPage() {
           font-size: 13px;
         }
         .auth-input-custom:focus {
-          background: rgba(255, 255, 255, 0.12);
+          background: rgba(255, 255, 255, 0.05);
           box-shadow: 0 0 0 1px rgba(212, 168, 67, 0.5);
         }
         .auth-input-custom:-webkit-autofill,
