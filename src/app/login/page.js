@@ -60,7 +60,14 @@ export default function LoginPage() {
           -webkit-backdrop-filter: blur(40px);
           
           /* Refractive border gradient for 3D liquid glass effect */
-          border: none;
+          border: 1px solid transparent;
+          background-image: 
+            linear-gradient(rgba(15, 15, 20, 0.75), rgba(15, 15, 20, 0.75)), 
+            linear-gradient(135deg, rgba(212, 168, 67, 0.7) 0%, rgba(255, 255, 255, 0.15) 30%, rgba(255, 255, 255, 0.05) 70%, rgba(212, 168, 67, 0.7) 100%);
+          background-origin: border-box;
+          background-clip: padding-box, border-box;
+
+          box-shadow: none;
           color: #fff;
           overflow: hidden;
           animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
@@ -252,7 +259,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit}>
           <div className="auth-input-group">
-            <label className="auth-label-custom">Email Address</label>
+            <label className="auth-label-custom">Email</label>
             <div className="auth-input-wrapper">
               <span className="auth-input-icon">
                 <svg
