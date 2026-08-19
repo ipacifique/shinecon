@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { useApp } from '@/context/app-context';
+import '@/app/css/auth.css';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -82,54 +83,9 @@ export default function RegisterPage() {
 
   return (
     <div className="auth-page">
-      <style>{`
-        /* Staggered Animations */
-        .auth-logo, .auth-title, .auth-subtitle {
-          animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-        .auth-logo { animation-delay: 0.1s; }
-        .auth-title { animation-delay: 0.2s; }
-        .auth-subtitle { animation-delay: 0.3s; }
-
-        .auth-card > div:nth-child(4) /* Progress bar */ {
-          animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-          animation-delay: 0.4s;
-        }
-
-        .auth-form > * {
-          animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-        .auth-form > *:nth-child(1) { animation-delay: 0.5s; }
-        .auth-form > *:nth-child(2) { animation-delay: 0.6s; }
-        .auth-form > *:nth-child(3) { animation-delay: 0.7s; }
-        
-        .auth-login-link {
-          animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-          animation-delay: 0.8s;
-        }
-        
-        .auth-signup-container {
-          margin-top: 12px;
-          text-align: center;
-          font-size: 13px;
-          color: rgba(255, 255, 255, 0.75);
-          padding-top: 12px;
-          border-top: 1px solid rgba(212, 168, 67, 0.2);
-          animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-          animation-delay: 0.8s;
-        }
-      `}</style>
-      <div
-        className="auth-card glass-heavy"
-        style={{
-          borderRadius: 'var(--radius-xl)',
-          maxWidth: 380,
-          padding: '16px 20px',
-          animation: 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
-        }}
-      >
+      <div className="auth-card-custom">
         <div
-          className="auth-logo"
+          className="auth-logo-custom"
           onClick={() =>
             router.push(
               user ? (user.role === 'admin' ? '/admin/dashboard' : '/member/dashboard') : '/',
@@ -145,10 +101,10 @@ export default function RegisterPage() {
             style={{ width: '100%', height: '100%', objectFit: 'contain' }}
           />
         </div>
-        <h1 className="auth-title" style={{ fontSize: '18px', marginBottom: 2 }}>
+        <h1 className="auth-title-custom">
           Join SM Connect
         </h1>
-        <p className="auth-subtitle" style={{ marginBottom: 10, fontSize: '12px' }}>
+        <p className="auth-subtitle-custom">
           {step === 1 ? 'Tell us about yourself' : 'Create your account'}
         </p>
 
@@ -172,25 +128,25 @@ export default function RegisterPage() {
           {step === 1 && (
             <>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-                <div className="input-group">
-                  <label className="input-label" style={{ fontSize: '12px', marginBottom: 2 }}>
+                <div className="auth-input-group">
+                  <label className="auth-label-custom">
                     Full Name
                   </label>
                   <input
-                    className="input"
+                    className="auth-input-custom no-icon"
                     placeholder="Enter your full name"
                     value={form.fullName}
                     onChange={(e) => update('fullName', e.target.value)}
                     required
                   />
                 </div>
-                <div className="input-group">
-                  <label className="input-label" style={{ fontSize: '12px', marginBottom: 2 }}>
+                <div className="auth-input-group">
+                  <label className="auth-label-custom">
                     Phone Number
                   </label>
                   <input
                     type="tel"
-                    className="input"
+                    className="auth-input-custom no-icon"
                     placeholder="+250 788 000 000"
                     value={form.phone}
                     onChange={(e) => update('phone', e.target.value)}
@@ -203,13 +159,13 @@ export default function RegisterPage() {
                   marginTop: '12px',
                 }}
               >
-                <div className="input-group">
-                  <label className="input-label" style={{ fontSize: '12px', marginBottom: 2 }}>
+                <div className="auth-input-group">
+                  <label className="auth-label-custom">
                     Email
                   </label>
                   <input
                     type="email"
-                    className="input"
+                    className="auth-input-custom no-icon"
                     placeholder="your@email.com"
                     value={form.email}
                     onChange={(e) => update('email', e.target.value)}
@@ -226,29 +182,27 @@ export default function RegisterPage() {
                   marginBottom: '12px',
                 }}
               >
-                <div className="input-group">
-                  <label className="input-label" style={{ fontSize: '12px', marginBottom: 2 }}>
+                <div className="auth-input-group">
+                  <label className="auth-label-custom">
                     Membership
                   </label>
                   <select
-                    className="select"
+                    className="auth-input-custom no-icon"
                     value={form.type}
                     onChange={(e) => update('type', e.target.value)}
-                    style={{ padding: '8px 12px' }}
                   >
                     <option value="local">Local</option>
                     <option value="diaspora">Diaspora</option>
                   </select>
                 </div>
-                <div className="input-group">
-                  <label className="input-label" style={{ fontSize: '12px', marginBottom: 2 }}>
+                <div className="auth-input-group">
+                  <label className="auth-label-custom">
                     Status
                   </label>
                   <select
-                    className="select"
+                    className="auth-input-custom no-icon"
                     value={form.employment}
                     onChange={(e) => update('employment', e.target.value)}
-                    style={{ padding: '8px 12px' }}
                   >
                     <option value="employed">Employed</option>
                     <option value="student">Student</option>
@@ -271,13 +225,13 @@ export default function RegisterPage() {
           {step === 2 && (
             <>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-                <div className="input-group">
-                  <label className="input-label" style={{ fontSize: '12px', marginBottom: 2 }}>
+                <div className="auth-input-group">
+                  <label className="auth-label-custom">
                     Password
                   </label>
                   <input
                     type="password"
-                    className="input"
+                    className="auth-input-custom no-icon"
                     placeholder="Create password"
                     value={form.password}
                     onChange={(e) => update('password', e.target.value)}
@@ -285,13 +239,13 @@ export default function RegisterPage() {
                     minLength={6}
                   />
                 </div>
-                <div className="input-group">
-                  <label className="input-label" style={{ fontSize: '12px', marginBottom: 2 }}>
+                <div className="auth-input-group">
+                  <label className="auth-label-custom">
                     Confirm Password
                   </label>
                   <input
                     type="password"
-                    className="input"
+                    className="auth-input-custom no-icon"
                     placeholder="Confirm password"
                     value={form.confirmPassword}
                     onChange={(e) => update('confirmPassword', e.target.value)}
