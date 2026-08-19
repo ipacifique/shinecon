@@ -146,7 +146,7 @@ export default function LoginPage() {
         }
         .auth-input-custom:focus {
           background: rgba(255, 255, 255, 0.12);
-          box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.15);
+          box-shadow: 0 0 0 1px rgba(212, 168, 67, 0.5);
         }
         .auth-input-custom:-webkit-autofill,
         .auth-input-custom:-webkit-autofill:hover, 
