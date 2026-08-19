@@ -51,10 +51,25 @@ export default function LoginPage() {
         .auth-card-custom {
           width: 100%;
           max-width: 380px;
-          margin: 0 auto;
+          padding: 16px 20px;
+          border-radius: 20px;
           position: relative;
           z-index: 1;
+          background: rgba(15, 15, 20, 0.75);
+          backdrop-filter: blur(40px);
+          -webkit-backdrop-filter: blur(40px);
+          
+          /* Refractive border gradient for 3D liquid glass effect */
+          border: 1px solid transparent;
+          background-image: 
+            linear-gradient(rgba(15, 15, 20, 0.75), rgba(15, 15, 20, 0.75)), 
+            linear-gradient(135deg, rgba(212, 168, 67, 0.7) 0%, rgba(255, 255, 255, 0.15) 30%, rgba(255, 255, 255, 0.05) 70%, rgba(212, 168, 67, 0.7) 100%);
+          background-origin: border-box;
+          background-clip: padding-box, border-box;
+
+          box-shadow: none;
           color: #fff;
+          overflow: hidden;
           animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .auth-card-bg-icon {
