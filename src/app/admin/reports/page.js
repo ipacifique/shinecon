@@ -1,6 +1,8 @@
 'use client';
 import { useState } from 'react';
 import { useApp } from '@/context/app-context';
+import { useMembersList } from '@/hooks/useMembers';
+import { useContributionsList } from '@/hooks/useFinance';
 import { formatCurrency, formatDate } from '@/lib/utils';
 import {
   IconGive,
@@ -15,7 +17,9 @@ import {
 } from '@/components/icons';
 
 export default function AdminReportsPage() {
-  const { members, contributions, campaigns, events, announcements, addToast } = useApp();
+  const { campaigns, events, announcements, addToast } = useApp();
+  const { members } = useMembersList(1, 5000, 'all');
+  const { contributions } = useContributionsList(1, 5000, 'all');
   const [selectedReport, setSelectedReport] = useState(null);
   const [dateFilter, setDateFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
