@@ -162,5 +162,4 @@ flowchart TB
 
 <div align="center">
   <p>© 2026 Shining Ministries. All rights reserved.</p>
-  <p><i>Built with faith.</i></p>
 </div>
