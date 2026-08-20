@@ -149,14 +149,14 @@ flowchart TB
 
 ---
 
-## 🌟 Core Features
+##  Core Features
 
-- **🔐 Enterprise-Grade Security:** HttpOnly cookies, Edge-compatible JWT verification via `jose`, and `bcrypt` password hashing.
-- **👥 Member Management:** Comprehensive member profiles, registration, login, and secure email workflows.
-- **💰 Financial System:** Track tithes, offerings, campaigns, and pledges.
-- **📈 Admin Analytics:** Powerful dashboard displaying trends, demographics, financial health, and actionable ministry insights.
-- **🤖 AI Spiritual Assistant:** Integrated Google Gemini AI providing a conversational interface for spiritual guidance.
-- **📢 Communications:** Global broadcast messages, targeted SMS/email functionality, and real-time alerts.
+- ** Enterprise-Grade Security:** HttpOnly cookies, Edge-compatible JWT verification via `jose`, and `bcrypt` password hashing.
+- ** Member Management:** Comprehensive member profiles, registration, login, and secure email workflows.
+- ** Financial System:** Track tithes, offerings, campaigns, and pledges.
+- ** Admin Analytics:** Powerful dashboard displaying trends, demographics, financial health, and actionable ministry insights.
+- ** AI Spiritual Assistant:** Integrated Google Gemini AI providing a conversational interface for spiritual guidance.
+- ** Communications:** Global broadcast messages, targeted SMS/email functionality, and real-time alerts.
 
 ---
 
