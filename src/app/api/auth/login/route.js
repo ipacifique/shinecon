@@ -49,7 +49,7 @@ export async function POST(request) {
     const role = user.role === 'SUPER_ADMIN' ? 'admin' : 'member';
     
     // Generate JWT
-    const token = signToken({
+    const token = await signToken({
       id: user.id,
       email: user.email,
       role: role

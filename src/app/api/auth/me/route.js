@@ -10,7 +10,9 @@ export async function GET(request) {
       return NextResponse.json({ success: false, error: 'Not authenticated' }, { status: 401 });
     }
 
-    const payload = verifyToken(token);
+    // Verify token
+    const payload = await verifyToken(token);
+
     if (!payload) {
       return NextResponse.json({ success: false, error: 'Invalid token' }, { status: 401 });
     }

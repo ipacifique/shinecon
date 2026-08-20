@@ -55,7 +55,7 @@ export async function middleware(request) {
   }
 
   // Verify the token
-  const payload = verifyToken(token);
+  const payload = await verifyToken(token);
 
   if (!payload) {
     if (isApiRoute) {

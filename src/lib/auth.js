@@ -1,26 +1,31 @@
-import jwt from 'jsonwebtoken';
+import { SignJWT, jwtVerify } from 'jose';
 import { serialize } from 'cookie';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'fallback-super-secret-key-change-in-prod';
+const secretKey = new TextEncoder().encode(JWT_SECRET);
 const JWT_EXPIRES_IN = '7d';
 
 /**
  * Sign a JWT token with user payload
  * @param {Object} payload 
- * @returns {string} jwt token
+ * @returns {Promise<string>} jwt token
  */
-export function signToken(payload) {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
+export async function signToken(payload) {
+  return await new SignJWT(payload)
+    .setProtectedHeader({ alg: 'HS256' })
+    .setExpirationTime(JWT_EXPIRES_IN)
+    .sign(secretKey);
 }
 
 /**
  * Verify a JWT token
  * @param {string} token 
- * @returns {Object|null} payload or null if invalid
+ * @returns {Promise<Object|null>} payload or null if invalid
  */
-export function verifyToken(token) {
+export async function verifyToken(token) {
   try {
-    return jwt.verify(token, JWT_SECRET);
+    const { payload } = await jwtVerify(token, secretKey);
+    return payload;
   } catch (error) {
     return null;
   }
