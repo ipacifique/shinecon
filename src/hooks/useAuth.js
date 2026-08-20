@@ -48,7 +48,7 @@ export function useAuth(addToast) {
         
         if (data.success) {
           setUser(data.user);
-          addToast('Logged in successfully', 'success');
+          // Success is handled by the login page calling addToast('Welcome Back!')
           return { success: true, role: data.role };
         } else {
           return { success: false, error: data.error };
