@@ -1,10 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import crypto from 'crypto';
-
-function hashPassword(password) {
-  return crypto.createHash('sha256').update(password).digest('hex');
-}
+import bcrypt from 'bcrypt';
+import { signToken, generateAuthCookie } from '@/lib/auth';
 
 export async function POST(request) {
   try {
@@ -19,13 +16,27 @@ export async function POST(request) {
 
     if (!user) {
       return NextResponse.json(
-        { success: false, error: 'User account not found. Please check the email again.' },
-        { status: 404 },
+        { success: false, error: 'Invalid email or password' },
+        { status: 401 },
       );
     }
 
-    if (user.passwordHash !== hashPassword(password)) {
-      return NextResponse.json({ success: false, error: 'Incorrect password' }, { status: 401 });
+    const isPasswordValid = await bcrypt.compare(password, user.passwordHash);
+    if (!isPasswordValid) {
+      // Fallback: Check if it's the old sha256 hash (only during migration)
+      const crypto = require('crypto');
+      const oldHash = crypto.createHash('sha256').update(password).digest('hex');
+      
+      if (user.passwordHash === oldHash) {
+        // Automatically migrate to bcrypt
+        const newHash = await bcrypt.hash(password, 10);
+        await prisma.user.update({
+          where: { id: user.id },
+          data: { passwordHash: newHash }
+        });
+      } else {
+        return NextResponse.json({ success: false, error: 'Invalid email or password' }, { status: 401 });
+      }
     }
 
     if (user.role !== 'SUPER_ADMIN' && user.profile?.approvalStatus !== 'APPROVED') {
@@ -35,12 +46,21 @@ export async function POST(request) {
       );
     }
 
-    return NextResponse.json({
+    const role = user.role === 'SUPER_ADMIN' ? 'admin' : 'member';
+    
+    // Generate JWT
+    const token = signToken({
+      id: user.id,
+      email: user.email,
+      role: role
+    });
+
+    const response = NextResponse.json({
       success: true,
-      role: user.role === 'SUPER_ADMIN' ? 'admin' : 'member',
+      role,
       user: {
         id: user.id,
-        role: user.role === 'SUPER_ADMIN' ? 'admin' : 'member',
+        role,
         name: user.profile?.fullName || 'System Admin',
         email: user.email,
         phone: user.profile?.phone || '',
@@ -53,6 +73,11 @@ export async function POST(request) {
           : '',
       },
     });
+
+    // Set HTTP-Only Cookie
+    response.headers.set('Set-Cookie', generateAuthCookie(token));
+
+    return response;
   } catch (error) {
     console.error('Login error:', error);
     return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 });

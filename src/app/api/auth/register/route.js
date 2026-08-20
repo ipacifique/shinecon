@@ -1,11 +1,8 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import bcrypt from 'bcrypt';
 import crypto from 'crypto';
 import { sendVerificationEmail } from '@/lib/email';
-
-function hashPassword(password) {
-  return crypto.createHash('sha256').update(password).digest('hex');
-}
 
 export async function POST(request) {
   try {
@@ -37,11 +34,14 @@ export async function POST(request) {
       );
     }
 
+    // Hash password with bcrypt (salt rounds = 10)
+    const hashedPassword = await bcrypt.hash(password, 10);
+
     // Create User and MemberProfile in a transaction
     const user = await prisma.user.create({
       data: {
         email,
-        passwordHash: hashPassword(password),
+        passwordHash: hashedPassword,
         role: 'MEMBER',
         profile: {
           create: {

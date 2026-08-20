@@ -6,23 +6,28 @@ export function useAuth(addToast) {
   const [isInitialized, setIsInitialized] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const savedUser = localStorage.getItem('smconnect_user');
-      if (savedUser) {
-        try {
-          const parsed = JSON.parse(savedUser);
-          if (parsed.id === '1' && parsed.name === 'Admin User') {
-            localStorage.removeItem('smconnect_user');
-            setUser(null);
+    const fetchUser = async () => {
+      try {
+        const res = await fetch('/api/auth/me');
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success) {
+            setUser(data.user);
           } else {
-            setUser(parsed);
+            setUser(null);
           }
-        } catch (e) {
-          console.error('Failed to parse saved user state', e);
+        } else {
+          setUser(null);
         }
+      } catch (err) {
+        console.error('Failed to fetch user', err);
+        setUser(null);
+      } finally {
+        setIsInitialized(true);
       }
-    }
-    setIsInitialized(true);
+    };
+    
+    fetchUser();
   }, []);
 
   const [churchInfo, setChurchInfo] = useState({
@@ -43,9 +48,6 @@ export function useAuth(addToast) {
         
         if (data.success) {
           setUser(data.user);
-          if (typeof window !== 'undefined') {
-            localStorage.setItem('smconnect_user', JSON.stringify(data.user));
-          }
           addToast('Logged in successfully', 'success');
           return { success: true, role: data.role };
         } else {
@@ -58,22 +60,20 @@ export function useAuth(addToast) {
     [addToast]
   );
 
-  const logout = useCallback(() => {
-    setUser(null);
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('smconnect_user');
+  const logout = useCallback(async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } catch (err) {
+      console.error('Logout error:', err);
     }
+    setUser(null);
     addToast('Logged out successfully', 'info');
   }, [addToast]);
 
   const updateUser = useCallback((updates) => {
     setUser((prev) => {
       if (!prev) return prev;
-      const updatedUser = { ...prev, ...updates };
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('smconnect_user', JSON.stringify(updatedUser));
-      }
-      return updatedUser;
+      return { ...prev, ...updates };
     });
   }, []);
 
