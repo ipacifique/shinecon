@@ -9,7 +9,7 @@ export function useUI() {
   const [settings, setSettings] = useState({});
 
   const addToast = useCallback((payload, type = 'info') => {
-    const id = Date.now().toString();
+    const id = Date.now().toString() + Math.random().toString(36).substring(2, 9);
     const title =
       typeof payload === 'string'
         ? type === 'error'
