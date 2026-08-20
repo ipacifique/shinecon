@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: sm_connect_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: smconnect
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: always
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sm_connect_app
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:admin@db:5432/smconnect
+      - NODE_ENV=production
+      # Copy other necessary environment variables from .env here
+      - SMTP_HOST=smtp.gmail.com
+      - SMTP_PORT=587
+      - SMTP_USER=piradukunda500@gmail.com
+      - SMTP_PASS=hamp kxqn lkpl qqsu
+      - GEMINI_API_KEY=AQ.Ab8RN6I6t9wX4ZtaiCYaff89ouMXPC4GFI3Hk04OFWxJavosWw
+      - JWT_SECRET=fallback-super-secret-key-change-in-prod
+    depends_on:
+      - db
+    restart: always
+
+volumes:
+  pgdata:
