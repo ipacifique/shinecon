@@ -65,10 +65,8 @@
   color: var(--gold-light);
 }
 [data-theme='light'] .sidebar-link.active {
-  background: rgba(43, 138, 62, 0.1); /* Soft green background from the design */
-  color: var(--emerald); /* Dark green text */
-  box-shadow: none;
-  animation: none;
+  color: var(--gold-dark);
+  animation: pulseShadow 8s infinite ease-in-out;
 }
 
 .sidebar-link .link-icon {
