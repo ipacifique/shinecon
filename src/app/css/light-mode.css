@@ -1,0 +1,54 @@
+/* ── Light Mode Overrides ─────────────────────────────────────────── */
+[data-theme="light"] {
+  /* — Semantic Colors (Solid, Crisp, Warm Light) — */
+  --bg-primary: #f5f5f5; /* Main dashboard background (light gray) */
+  --bg-secondary: #ffffff; /* Sidebar and top bar (solid white) */
+  --bg-tertiary: #ffffff; /* Cards and elevated surfaces (solid white) */
+  
+  --text-primary: #171717; /* Dark charcoal */
+  --text-secondary: #525252; /* Medium gray */
+  --text-tertiary: #a3a3a3; /* Light gray */
+  --text-inverse: #ffffff;
+
+  --border-light: rgba(0, 0, 0, 0.08);
+  --border-medium: rgba(0, 0, 0, 0.15);
+
+  /* — Glass Materials (Overridden to solid for light mode) — */
+  --glass-bg: #ffffff;
+  --glass-bg-hover: #f5f5f5;
+  --glass-bg-heavy: #ffffff;
+  --glass-border: 1px solid rgba(0, 0, 0, 0.05);
+  --glass-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  --glass-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.06);
+  --glass-shadow-inset: none;
+  --glass-blur: 0px;
+  --glass-blur-heavy: 0px;
+
+  /* — Ensure brand color is strong — */
+  --gold: #b08a2e; /* Slightly darker gold for better contrast on white */
+  --gold-light: #d4a843;
+  --gold-dark: #8c6a1d;
+}
+
+/* ── Light Mode Component Overrides ──────────────────────────────── */
+[data-theme="light"] .btn:not(.btn-ghost) {
+  background: var(--gold);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(176, 138, 46, 0.3);
+  animation: none;
+}
+
+[data-theme="light"] .btn:not(.btn-ghost):hover {
+  background: var(--gold-dark);
+  box-shadow: 0 6px 16px rgba(176, 138, 46, 0.4);
+}
+
+[data-theme="light"] .btn-ghost {
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .btn-ghost:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary);
+  box-shadow: none;
+}
