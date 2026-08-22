@@ -2,7 +2,6 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import ParticlesBackground from '@/components/ParticlesBackground';
-import LoadingScreen from '@/components/LoadingScreen';
 
 import { useApp } from '@/context/app-context';
 
@@ -20,7 +19,7 @@ export default function SplashPage() {
     }
   }, [user, isInitialized, router]);
 
-  return <LoadingScreen />;
+  return null;
 }
 
 // export function SplashPageOld() {

@@ -18,7 +18,6 @@ import {
   OnlineLogoIcon,
 } from '@/components/icons';
 import ThemeToggle from '@/components/ThemeToggle';
-import LoadingScreen from '@/components/LoadingScreen';
 import { t } from '@/lib/i18n';
 
 const NAV_SECTIONS = [
@@ -163,7 +162,7 @@ export default function AdminLayout({ children }) {
     if (isInitialized && (!user || user.role !== 'admin')) router.push('/login');
   }, [user, isInitialized, router]);
 
-  if (!isInitialized || !user || user.role !== 'admin') return <LoadingScreen />;
+  if (!isInitialized || !user || user.role !== 'admin') return null;
 
   const currentPage = NAV_SECTIONS.flatMap((s) => s.items).find((i) => i.href === pathname);
 

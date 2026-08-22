@@ -13,7 +13,6 @@ import {
   OnlineLogoIcon,
 } from '@/components/icons';
 import { t } from '@/lib/i18n';
-import LoadingScreen from '@/components/LoadingScreen';
 
 const NAV_ITEMS = [
   { href: '/member/dashboard', icon: <IconHome size={20} />, label: 'Home' },
@@ -52,7 +51,7 @@ export default function MemberLayout({ children }) {
     if (isInitialized && !user) router.push('/login');
   }, [user, isInitialized, router]);
 
-  if (!isInitialized || !user) return <LoadingScreen />;
+  if (!isInitialized || !user) return null;
 
   return (
     <div
