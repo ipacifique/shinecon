@@ -17,7 +17,6 @@ import {
   IconUser,
   OnlineLogoIcon,
 } from '@/components/icons';
-import ThemeToggle from '@/components/ThemeToggle';
 import { t } from '@/lib/i18n';
 
 const NAV_SECTIONS = [
@@ -428,7 +427,6 @@ export default function AdminLayout({ children }) {
           </div>
 
           <div className="hide-on-mobile" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <ThemeToggle />
             <button
               className="btn btn-icon"
               onClick={() => setShowNotifications(!showNotifications)}
