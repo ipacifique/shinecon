@@ -15,7 +15,7 @@
     "@prisma/adapter-pg": "^7.9.0",
     "@prisma/client": "^7.9.0",
     "bcrypt": "^6.0.0",
-    "cookie": "^0.6.0",
+    "cookie": "^0.7.2",
     "jose": "^6.2.9",
     "jsonwebtoken": "^9.0.3",
     "next": "^15.3.0",
@@ -37,5 +37,11 @@
   },
   "prisma": {
     "seed": "node prisma/seed.js"
+  },
+  "overrides": {
+    "deepmerge-ts": "^8.0.2",
+    "postcss": "^8.5.26",
+    "serialize-javascript": "^7.1.0",
+    "sharp": "^0.35.3"
   }
 }
