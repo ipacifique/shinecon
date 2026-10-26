@@ -197,11 +197,10 @@ export default function LoginPage() {
             </span>
           </div>
 
-          <div className="auth-submit-wrapper" style={{ display: 'flex', justifyContent: 'center', width: '100%', marginTop: 12 }}>
+          <div className="auth-submit-wrapper" style={{ display: 'flex', justifyContent: 'center', width: '100%', marginTop: 14 }}>
             <button
               type="submit"
-              className="btn btn-ghost"
-              style={{ width: 160 }}
+              className="btn btn-gold auth-submit-btn"
               disabled={loading || incorrectPassword}
             >
               {loading ? (

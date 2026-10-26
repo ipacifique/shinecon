@@ -34,24 +34,24 @@
   --gray-900: #171717;
 
   /* — Semantic Colors (Default Dark Obsidian Liquid Glass) — */
-  --bg-primary: #0a0a0e;
-  --bg-secondary: rgba(15, 15, 22, 0.75);
-  --bg-tertiary: rgba(22, 22, 32, 0.85);
+  --bg-primary: #070709;
+  --bg-secondary: rgba(18, 18, 26, 0.88);
+  --bg-tertiary: rgba(28, 28, 40, 0.95);
   --text-primary: #ffffff;
   --text-secondary: rgba(255, 255, 255, 0.8);
   --text-tertiary: rgba(255, 255, 255, 0.5);
-  --text-inverse: #0a0a0e;
+  --text-inverse: #070709;
   --border-light: rgba(212, 168, 67, 0.25);
-  --border-medium: rgba(212, 168, 67, 0.35);
+  --border-medium: rgba(212, 168, 67, 0.45);
 
   /* — Glass Materials — */
-  --glass-bg: rgba(15, 15, 22, 0.75);
-  --glass-bg-hover: rgba(15, 15, 22, 0.4);
-  --glass-bg-heavy: rgba(12, 12, 18, 0.88);
-  --glass-border: none;
-  --glass-shadow: 0 24px 48px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(212, 168, 67, 0.05);
-  --glass-shadow-lg: 0 32px 64px rgba(0, 0, 0, 0.85), inset 0 0 24px rgba(212, 168, 67, 0.08);
-  --glass-shadow-inset: inset 0 0 32px rgba(255, 255, 255, 0.05);
+  --glass-bg: rgba(18, 18, 26, 0.85);
+  --glass-bg-hover: rgba(28, 28, 40, 0.9);
+  --glass-bg-heavy: rgba(16, 16, 24, 0.94);
+  --glass-border: 1px solid rgba(212, 168, 67, 0.25);
+  --glass-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.9), 0 0 24px -4px rgba(212, 168, 67, 0.15);
+  --glass-shadow-lg: 0 24px 60px -10px rgba(0, 0, 0, 0.95), 0 0 36px -4px rgba(212, 168, 67, 0.22);
+  --glass-shadow-inset: inset 0 1px 1px rgba(255, 255, 255, 0.15), inset 0 0 20px rgba(212, 168, 67, 0.08);
   --glass-blur: 24px;
   --glass-blur-heavy: 40px;
 

@@ -14,13 +14,22 @@
 .input {
   width: 100%;
   padding: 8px 12px;
-  background: var(--glass-bg);
+  background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-md);
   color: var(--text-primary);
   font-size: var(--text-base);
   transition: all var(--duration-fast) var(--ease-out);
   outline: none;
+}
+
+.input:hover {
+  border-color: rgba(212, 168, 67, 0.4);
+}
+
+.input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(212, 168, 67, 0.25), 0 0 12px rgba(212, 168, 67, 0.2);
 }

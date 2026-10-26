@@ -212,7 +212,7 @@ export default function RegisterPage() {
               <div style={{ display: 'flex', justifyContent: 'center' }}>
                 <button
                   type="button"
-                  className="btn btn-ghost"
+                  className="btn btn-gold auth-submit-btn"
                   style={{ width: 200 }}
                   onClick={() => setStep(2)}
                 >
@@ -292,7 +292,7 @@ export default function RegisterPage() {
                 </button>
                 <button
                   type="submit"
-                  className="btn btn-ghost"
+                  className="btn btn-gold auth-submit-btn"
                   style={{ width: 160 }}
                   disabled={loading || !form.agreeTerms}
                 >

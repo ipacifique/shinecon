@@ -31,7 +31,7 @@ export default function Error({ error, reset }) {
           Something went wrong
         </h1>
         <p className="text-var(--text-secondary) mb-8">
-          We've encountered an unexpected error. Please report this bug to the administrator so we can fix it immediately.
+          We&apos;ve encountered an unexpected error. Please report this bug to the administrator so we can fix it immediately.
         </p>
 
         <div className="flex flex-col gap-4">

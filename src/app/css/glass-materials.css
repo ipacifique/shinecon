@@ -3,7 +3,7 @@
   background: var(--glass-bg);
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: none;
+  border: 1px solid rgba(212, 168, 67, 0.22);
   box-shadow: var(--glass-shadow);
 }
 
@@ -11,7 +11,7 @@
   background: var(--glass-bg-heavy);
   backdrop-filter: blur(var(--glass-blur-heavy));
   -webkit-backdrop-filter: blur(var(--glass-blur-heavy));
-  border: none;
+  border: 1px solid rgba(212, 168, 67, 0.3);
   box-shadow: var(--glass-shadow-lg);
 }
 
@@ -20,7 +20,7 @@
   background: var(--glass-bg);
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: none;
+  border: 1px solid rgba(212, 168, 67, 0.22);
   border-radius: var(--radius-xl);
   box-shadow: var(--glass-shadow);
   transition:
@@ -34,7 +34,7 @@
 .glass-card-static:hover {
   transform: translateY(-2px);
   background: var(--glass-bg-hover);
-  
+  border-color: rgba(212, 168, 67, 0.45);
   box-shadow: var(--glass-shadow-inset), var(--glass-shadow-lg);
 }
 
@@ -42,7 +42,7 @@
   background: var(--glass-bg);
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: none;
+  border: 1px solid rgba(212, 168, 67, 0.22);
   border-radius: var(--radius-xl);
   box-shadow: var(--glass-shadow);
 }

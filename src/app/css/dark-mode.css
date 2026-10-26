@@ -1,21 +1,27 @@
-/* ── Dark Mode ─────────────────────────────────────────────── */
+/* ── Dark Mode (Pure Black Obsidian + High Contrast Gold Accent Theme) ────────────────── */
 [data-theme='dark'] {
-  --bg-primary: #0d0d14;
-  --bg-secondary: #141420;
-  --bg-tertiary: #1a1a2e;
-  --text-primary: #f5f5f5;
-  --text-secondary: #a3a3a3;
-  --text-tertiary: #737373;
-  --border-light: rgba(255, 255, 255, 0.06);
-  --border-medium: rgba(255, 255, 255, 0.1);
-  /* — Dark Mode Glass — */
-  --glass-bg: rgba(26, 26, 46, 0.65);
-  --glass-bg-hover: rgba(26, 26, 46, 0.3);
-  --glass-bg-heavy: rgba(26, 26, 46, 0.85);
-  --glass-border: none;
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  --glass-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.3);
-  --glass-shadow-inset: inset 0 0 32px rgba(255, 255, 255, 0.03);
-  --champagne: #3d3422;
-  --champagne-light: #4a3f2a;
+  --bg-primary: #070709;
+  --bg-secondary: rgba(18, 18, 26, 0.88);
+  --bg-tertiary: rgba(28, 28, 40, 0.95);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.8);
+  --text-tertiary: rgba(255, 255, 255, 0.5);
+  --border-light: rgba(212, 168, 67, 0.25);
+  --border-medium: rgba(212, 168, 67, 0.45);
+
+  /* — Dark Mode Glass & Cards — */
+  --glass-bg: rgba(18, 18, 26, 0.85);
+  --glass-bg-hover: rgba(28, 28, 40, 0.9);
+  --glass-bg-heavy: rgba(16, 16, 24, 0.94);
+  --glass-border: 1px solid rgba(212, 168, 67, 0.25);
+  --glass-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.9), 0 0 24px -4px rgba(212, 168, 67, 0.15);
+  --glass-shadow-lg: 0 24px 60px -10px rgba(0, 0, 0, 0.95), 0 0 36px -4px rgba(212, 168, 67, 0.22);
+  --glass-shadow-inset: inset 0 1px 1px rgba(255, 255, 255, 0.15), inset 0 0 20px rgba(212, 168, 67, 0.08);
+
+  /* — Gold Accents — */
+  --gold: #d4a843;
+  --gold-light: #e8c876;
+  --gold-dark: #b08a2e;
+  --champagne: #f5e6c8;
+  --champagne-light: #fbf3e4;
 }
