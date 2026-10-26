@@ -26,7 +26,9 @@ export async function middleware(request) {
   }
 
   // Check if it's a public path
-  const isPublicPath = publicPaths.some(path => pathname.startsWith(path));
+  const isPublicPath =
+    publicPaths.some(path => pathname.startsWith(path)) ||
+    (pathname === '/api/settings' && request.method === 'GET');
 
   // Determine if it's a protected API or Page
   const isApiRoute = pathname.startsWith('/api/');

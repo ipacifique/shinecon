@@ -1,6 +1,71 @@
 'use client';
 
-import * as LucideIcons from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowUp,
+  BarChart,
+  BarChart2,
+  Bell,
+  Calendar,
+  Camera,
+  Check,
+  CheckCircle,
+  ChevronRight,
+  Church,
+  Clipboard,
+  ClipboardCheck,
+  ClipboardList,
+  Clock,
+  CreditCard,
+  DollarSign,
+  Download,
+  Eye,
+  FileText,
+  Gem,
+  Gift,
+  Globe,
+  Hammer,
+  HardDrive,
+  Heart,
+  History,
+  Home,
+  Hourglass,
+  Info,
+  LifeBuoy,
+  Lightbulb,
+  LineChart,
+  Lock,
+  LogOut,
+  Mail,
+  MapPin,
+  Maximize,
+  Megaphone,
+  Menu,
+  MessageSquare,
+  Moon,
+  Music,
+  Palette,
+  PartyPopper,
+  Pencil,
+  Plane,
+  RefreshCw,
+  Search,
+  Settings,
+  ShieldCheck,
+  ShieldX,
+  Smartphone,
+  Sparkles,
+  Star,
+  Sun,
+  Target,
+  Tent,
+  Trash2,
+  User,
+  Users,
+  Wallet,
+  X,
+  Zap,
+} from 'lucide-react';
 
 const emojiMap = {
   '📢': 'megaphone',
@@ -26,26 +91,73 @@ const emojiMap = {
   '🎁': 'gift',
 };
 
-const nameAliases = {
-  'bar-chart': 'BarChart2',
-  'bar-chart-2': 'BarChart2',
-  'line-chart': 'LineChart',
-  'edit': 'Pencil',
-  'trash': 'Trash2',
-  'alert-triangle': 'AlertTriangle',
-  'shield-check': 'ShieldCheck',
-  'shield-x': 'ShieldX',
-  'clipboard-check': 'ClipboardCheck',
-  'clipboard-list': 'ClipboardList',
-  'message-square': 'MessageSquare',
-  'dollar-sign': 'DollarSign',
-  'party-popper': 'PartyPopper',
-  'hard-drive': 'HardDrive',
-  'life-buoy': 'LifeBuoy',
-  'chevron-right': 'ChevronRight',
-  'check-circle': 'CheckCircle',
-  'arrow-up': 'ArrowUp',
-  'map-pin': 'MapPin',
+const iconMap = {
+  'alert-triangle': AlertTriangle,
+  'arrow-up': ArrowUp,
+  'bar-chart': BarChart2,
+  'bar-chart-2': BarChart2,
+  'bell': Bell,
+  'calendar': Calendar,
+  'camera': Camera,
+  'check': Check,
+  'check-circle': CheckCircle,
+  'chevron-right': ChevronRight,
+  'church': Church,
+  'clipboard': Clipboard,
+  'clipboard-check': ClipboardCheck,
+  'clipboard-list': ClipboardList,
+  'clock': Clock,
+  'credit-card': CreditCard,
+  'dollar-sign': DollarSign,
+  'download': Download,
+  'edit': Pencil,
+  'eye': Eye,
+  'file-text': FileText,
+  'gem': Gem,
+  'gift': Gift,
+  'globe': Globe,
+  'hammer': Hammer,
+  'hard-drive': HardDrive,
+  'heart': Heart,
+  'history': History,
+  'home': Home,
+  'hourglass': Hourglass,
+  'info': Info,
+  'life-buoy': LifeBuoy,
+  'lightbulb': Lightbulb,
+  'line-chart': LineChart,
+  'lock': Lock,
+  'log-out': LogOut,
+  'mail': Mail,
+  'map-pin': MapPin,
+  'maximize': Maximize,
+  'megaphone': Megaphone,
+  'menu': Menu,
+  'message-square': MessageSquare,
+  'moon': Moon,
+  'music': Music,
+  'palette': Palette,
+  'party-popper': PartyPopper,
+  'pencil': Pencil,
+  'plane': Plane,
+  'refresh-cw': RefreshCw,
+  'search': Search,
+  'settings': Settings,
+  'shield-check': ShieldCheck,
+  'shield-x': ShieldX,
+  'smartphone': Smartphone,
+  'sparkles': Sparkles,
+  'star': Star,
+  'sun': Sun,
+  'target': Target,
+  'tent': Tent,
+  'trash-2': Trash2,
+  'trash': Trash2,
+  'user': User,
+  'users': Users,
+  'wallet': Wallet,
+  'x': X,
+  'zap': Zap,
 };
 
 function resolveColor(c) {
@@ -68,41 +180,23 @@ function resolveColor(c) {
 }
 
 function getIconComponent(rawName) {
-  if (!rawName) return LucideIcons.Sparkles;
+  if (!rawName) return Sparkles;
 
   const mapped = emojiMap[rawName] || rawName;
+  const normalizedKey = String(mapped).toLowerCase().replace(/_/g, '-');
 
-  // 1. Direct match on LucideIcons
-  if (LucideIcons[mapped]) {
-    return LucideIcons[mapped];
+  if (iconMap[normalizedKey]) {
+    return iconMap[normalizedKey];
   }
 
-  // 2. Check alias map
-  const alias = nameAliases[String(mapped).toLowerCase()];
-  if (alias && LucideIcons[alias]) {
-    return LucideIcons[alias];
+  const noDashes = normalizedKey.replace(/-/g, '');
+  for (const key of Object.keys(iconMap)) {
+    if (key.replace(/-/g, '') === noDashes) {
+      return iconMap[key];
+    }
   }
 
-  // 3. Convert kebab-case or snake_case to PascalCase
-  const pascal = String(mapped)
-    .split(/[-_ ]+/)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
-    .join('');
-
-  if (LucideIcons[pascal]) {
-    return LucideIcons[pascal];
-  }
-
-  // 4. Case-insensitive search on LucideIcons keys
-  const lowerMapped = String(mapped).toLowerCase().replace(/[-_ ]/g, '');
-  const matchedKey = Object.keys(LucideIcons).find(
-    (key) => key.toLowerCase() === lowerMapped
-  );
-  if (matchedKey && LucideIcons[matchedKey]) {
-    return LucideIcons[matchedKey];
-  }
-
-  return LucideIcons.Sparkles;
+  return Sparkles;
 }
 
 export function OnlineLogoIcon({
@@ -114,9 +208,8 @@ export function OnlineLogoIcon({
   ...props
 }) {
   if (!name) {
-    const Fallback = LucideIcons.Sparkles;
     return (
-      <Fallback
+      <Sparkles
         size={size}
         color={resolveColor(color)}
         className={className}
