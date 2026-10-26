@@ -1,0 +1,188 @@
+/* ── Light Mode Overrides ─────────────────────────────────────────── */
+[data-theme="light"] {
+  /* — Semantic Colors (Solid, Crisp, Warm Light) — */
+  --bg-primary: #f5f5f5; /* Main dashboard background (light gray) */
+  --bg-secondary: #ffffff; /* Sidebar and top bar (solid white) */
+  --bg-tertiary: #ffffff; /* Cards and elevated surfaces (solid white) */
+  
+  --text-primary: #171717; /* Dark charcoal */
+  --text-secondary: #525252; /* Medium gray */
+  --text-tertiary: #a3a3a3; /* Light gray */
+  --text-inverse: #ffffff;
+
+  --border-light: rgba(0, 0, 0, 0.08);
+  --border-medium: rgba(0, 0, 0, 0.15);
+
+  /* — Glass Materials (Light Mode Adaptation) — */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-bg-hover: rgba(255, 255, 255, 0.85);
+  --glass-bg-heavy: rgba(255, 255, 255, 0.9);
+  --glass-border: 1px solid rgba(0, 0, 0, 0.1);
+  --glass-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --glass-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.08);
+  --glass-shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --glass-blur: 12px;
+  --glass-blur-heavy: 24px;
+
+  /* — Ensure brand color is strong — */
+  --gold: #b08a2e; /* Slightly darker gold for better contrast on white */
+  --gold-light: #d4a843;
+  --gold-dark: #8c6a1d;
+}
+
+/* ── Light Mode Component Overrides ──────────────────────────────── */
+[data-theme="light"] .btn:not(.btn-ghost) {
+  background: var(--gold);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(176, 138, 46, 0.3);
+  animation: glow-pulse-gold 8s ease-in-out infinite;
+}
+
+[data-theme="light"] .btn:not(.btn-ghost):hover {
+  background: var(--gold-dark);
+  box-shadow: 0 6px 16px rgba(176, 138, 46, 0.4);
+  animation: glow-pulse-gold-hover 8s ease-in-out infinite;
+}
+
+[data-theme="light"] .btn-action-glass {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .btn-action-glass.approve {
+  background: rgba(43, 138, 62, 0.1);
+  color: var(--emerald);
+  box-shadow: 0 4px 12px rgba(43, 138, 62, 0.2);
+}
+[data-theme="light"] .btn-action-glass.approve:hover {
+  background: rgba(43, 138, 62, 0.2);
+  box-shadow: 0 4px 16px rgba(43, 138, 62, 0.3);
+}
+
+[data-theme="light"] .btn-action-glass.reject {
+  background: rgba(224, 49, 49, 0.1);
+  color: var(--soft-red);
+  box-shadow: 0 4px 12px rgba(224, 49, 49, 0.2);
+}
+[data-theme="light"] .btn-action-glass.reject:hover {
+  background: rgba(224, 49, 49, 0.2);
+  box-shadow: 0 4px 16px rgba(224, 49, 49, 0.3);
+}
+
+[data-theme="light"] .btn-action-glass.edit {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-secondary);
+}
+[data-theme="light"] .btn-action-glass.edit:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .btn-ghost {
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .btn-ghost:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary);
+  box-shadow: none;
+}
+
+/* ── Light Mode Card Overrides ───────────────────────────────────── */
+[data-theme="light"] .card {
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  border: var(--glass-border);
+}
+[data-theme="light"] .card:hover {
+  box-shadow: var(--glass-shadow-lg);
+}
+
+[data-theme="light"] .stat-card {
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  border: var(--glass-border);
+}
+[data-theme="light"] .stat-card .stat-label {
+  color: var(--text-secondary);
+}
+[data-theme="light"] .stat-card .stat-value {
+  color: var(--gold-dark);
+}
+
+/* ── Light Mode Table Overrides ──────────────────────────────────── */
+[data-theme="light"] .table-container {
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  border: var(--glass-border);
+}
+[data-theme="light"] .table th {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--gold-dark);
+}
+[data-theme="light"] .table td {
+  color: var(--text-primary);
+}
+[data-theme="light"] .table tr:hover td {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+/* ── Light Mode Auth Pages Overrides ─────────────────────────────── */
+[data-theme="light"] .auth-card-custom {
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow-lg);
+  border: var(--glass-border);
+  color: var(--text-primary);
+}
+[data-theme="light"] .auth-subtitle-custom {
+  color: var(--text-secondary);
+}
+[data-theme="light"] .auth-label-custom {
+  color: var(--text-primary);
+}
+[data-theme="light"] .auth-input-custom {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary);
+}
+[data-theme="light"] .auth-input-custom::placeholder {
+  color: var(--text-tertiary);
+}
+[data-theme="light"] .auth-input-custom:focus {
+  background: rgba(0, 0, 0, 0.08);
+}
+[data-theme="light"] .auth-input-custom:-webkit-autofill {
+  -webkit-text-fill-color: var(--text-primary) !important;
+}
+[data-theme="light"] .auth-checkbox-label {
+  color: var(--text-secondary);
+}
+[data-theme="light"] .auth-checkbox {
+  background: rgba(0, 0, 0, 0.1);
+}
+[data-theme="light"] .auth-signup-container {
+  color: var(--text-secondary);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* ── Light Mode Modal Overrides ──────────────────────────────────── */
+[data-theme="light"] .modal {
+  background: var(--glass-bg-heavy);
+  box-shadow: var(--glass-shadow-lg);
+  border: var(--glass-border);
+}
+[data-theme="light"] .modal-overlay {
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+[data-theme="light"] .modal-header,
+[data-theme="light"] .modal-footer {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+[data-theme="light"] .modal-close {
+  color: var(--text-tertiary);
+}
+[data-theme="light"] .modal-close:hover {
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.05);
+}

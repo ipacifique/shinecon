@@ -9,7 +9,22 @@ import { useFinance } from '@/hooks/useFinance';
 import { useCommunications } from '@/hooks/useCommunications';
 
 const AppContext = createContext(null);
-const fetcher = (...args) => fetch(...args).then((res) => res.json());
+const fetcher = async (...args) => {
+  try {
+    const res = await fetch(...args);
+    if (!res.ok) {
+      throw new Error('Network response was not ok');
+    }
+    const contentType = res.headers.get('content-type');
+    if (contentType && contentType.includes('application/json')) {
+      return await res.json();
+    }
+    return null;
+  } catch (error) {
+    console.warn('Fetcher network error:', error.message);
+    throw error;
+  }
+};
 
 export function AppProvider({ children }) {
   const ui = useUI();

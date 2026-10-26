@@ -1,6 +1,7 @@
 import './globals.css';
 import { Lato } from 'next/font/google';
 import { AppProvider } from '@/context/app-context';
+import { ThemeProvider } from '@/components/ThemeProvider';
 
 const lato = Lato({
   subsets: ['latin'],
@@ -38,10 +39,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${lato.className} ${lato.variable}`}>
       <body>
-        <AppProvider>
-          {children}
-          <GlobalToasts />
-        </AppProvider>
+        <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+          <AppProvider>
+            {children}
+            <GlobalToasts />
+          </AppProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -1,6 +1,8 @@
 'use client';
 import { useState } from 'react';
 import { useApp } from '@/context/app-context';
+import { useMembersList } from '@/hooks/useMembers';
+import { useContributionsList } from '@/hooks/useFinance';
 import { formatCurrency, formatDate } from '@/lib/utils';
 import {
   IconGive,
@@ -15,7 +17,9 @@ import {
 } from '@/components/icons';
 
 export default function AdminReportsPage() {
-  const { members, contributions, campaigns, events, announcements, addToast } = useApp();
+  const { campaigns, events, announcements, addToast } = useApp();
+  const { members } = useMembersList(1, 5000, 'all');
+  const { contributions } = useContributionsList(1, 5000, 'all');
   const [selectedReport, setSelectedReport] = useState(null);
   const [dateFilter, setDateFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -84,7 +88,7 @@ export default function AdminReportsPage() {
         'Complete list of all registered members with contact details, location, and status.',
       category: 'Membership',
       format: ['CSV', 'Excel'],
-      icon: <IconUsers size={24} color="#4C6EF5" />,
+      icon: <IconUsers size={24} color="#D4A843" />,
       getData: () => {
         const headers = [
           'Full Name',
@@ -114,7 +118,7 @@ export default function AdminReportsPage() {
         'Progress, fundraising goals, raised totals, and donor metrics across campaigns.',
       category: 'Fundraising',
       format: ['CSV', 'PDF'],
-      icon: <IconTarget size={24} color="#40C057" />,
+      icon: <IconTarget size={24} color="#D4A843" />,
       getData: () => {
         const headers = [
           'Campaign ID',
@@ -145,7 +149,7 @@ export default function AdminReportsPage() {
       description: 'Service attendance records, event metrics, locations, and category summaries.',
       category: 'Ministry',
       format: ['CSV', 'Excel', 'PDF'],
-      icon: <IconClipboard size={24} color="#FAB005" />,
+      icon: <IconClipboard size={24} color="#D4A843" />,
       getData: () => {
         const headers = ['Event Title', 'Category', 'Date', 'Time', 'Location'];
         const rows = events.map((e) => [e.title, e.category, e.date, e.time, e.location]);
@@ -159,7 +163,7 @@ export default function AdminReportsPage() {
         'Executive financial summary aggregating revenue totals by currency and category.',
       category: 'Executive',
       format: ['CSV', 'PDF'],
-      icon: <IconChart size={24} color="#FD7E14" />,
+      icon: <IconChart size={24} color="#D4A843" />,
       getData: () => {
         const approved = contributions.filter((c) => c.status === 'approved');
         const rwfTotal = approved
@@ -194,7 +198,7 @@ export default function AdminReportsPage() {
       description: 'Detailed log of administrative actions, user logins, and database operations.',
       category: 'Security',
       format: ['CSV'],
-      icon: <IconShield size={24} color="#E03131" />,
+      icon: <IconShield size={24} color="#D4A843" />,
       getData: () => {
         const headers = [
           'Log ID',

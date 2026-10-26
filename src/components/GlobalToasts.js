@@ -66,7 +66,7 @@ export default function GlobalToasts() {
             }}
           >
             {t.type === 'success' ? (
-              <OnlineLogoIcon name="check-circle" size={16} color="var(--emerald)" />
+              <OnlineLogoIcon name="check-circle" size={16} color="var(--gold)" />
             ) : (
               <OnlineLogoIcon name="info" size={16} color="var(--gold)" />
             )}

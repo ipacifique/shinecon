@@ -5,7 +5,7 @@
   right: 0;
   left: var(--sidebar-width);
   height: var(--topbar-height);
-  background: rgba(12, 12, 18, 0.5);
+  background: var(--glass-bg, rgba(12, 12, 18, 0.5));
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border-bottom: 1px solid transparent;
@@ -37,9 +37,9 @@
 }
 
 .topbar.scrolled {
-  background: rgba(12, 12, 18, 0.7);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  background: var(--glass-bg-heavy, rgba(12, 12, 18, 0.7));
+  border-bottom: 1px solid var(--border-light, rgba(255, 255, 255, 0.05));
+  box-shadow: var(--glass-shadow);
 }
 
 .topbar.scrolled::after {

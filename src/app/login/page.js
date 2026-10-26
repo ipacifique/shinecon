@@ -30,7 +30,7 @@ export default function LoginPage() {
     const result = await login(email, password);
 
     if (result.success) {
-      addToast('Welcome back! God bless you.', 'success');
+      addToast('Welcome Back!', 'success');
       router.push(result.role === 'admin' ? '/admin/dashboard' : '/member/dashboard');
     } else {
       setLoading(false);

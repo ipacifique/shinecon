@@ -1,6 +1,6 @@
 <div align="center">
 
-# ✨ SM Connect
+#  SM Connect
 
 ### Shining Ministries Digital Platform
 
@@ -18,7 +18,7 @@ A world-class, premium Digital Ministry Management Platform.
 
 ---
 
-## 💎 The Liquid Glass Design System
+##  The Liquid Glass Design System
 
 SM Connect features a bespoke **Liquid Glass Design System** built for a premium user experience:
 
@@ -30,7 +30,7 @@ SM Connect features a bespoke **Liquid Glass Design System** built for a premium
 
 ---
 
-## 🚀 Quick Start (Docker - Recommended)
+##  Quick Start (Docker - Recommended)
 
 The easiest and most reliable way to run SM Connect is via our containerized setup.
 
@@ -46,7 +46,7 @@ Your app will be live at `http://localhost:3000` with the PostgreSQL database se
 
 ---
 
-## 💻 Local Development Setup
+##  Local Development Setup
 
 If you prefer to run the application directly on your host machine for development:
 
@@ -95,7 +95,7 @@ GEMINI_API_KEY="your-gemini-api-key"
 
 ---
 
-## 🏗 System Architecture
+##  System Architecture
 
 SM Connect is designed with a secure, highly scalable three-tier architecture:
 
@@ -103,8 +103,8 @@ SM Connect is designed with a secure, highly scalable three-tier architecture:
 flowchart TB
     subgraph ClientLayer["Client Layer (Frontend)"]
         direction LR
-        MemberApp["📱 Member PWA"]
-        AdminDash["💻 Admin Dashboard"]
+        MemberApp[" Member PWA"]
+        AdminDash[" Admin Dashboard"]
     end
 
     subgraph BackendLayer["Backend Layer (Next.js Edge)"]
@@ -118,8 +118,8 @@ flowchart TB
     subgraph DataLayer["Data & Services"]
         direction LR
         Postgres[("PostgreSQL")]
-        SMTP["✉️ SMTP (Gmail)"]
-        Gemini["🧠 Gemini AI"]
+        SMTP[" SMTP (Gmail)"]
+        Gemini[" Gemini AI"]
     end
 
     %% Connections
@@ -149,18 +149,17 @@ flowchart TB
 
 ---
 
-## 🌟 Core Features
+##  Core Features
 
-- **🔐 Enterprise-Grade Security:** HttpOnly cookies, Edge-compatible JWT verification via `jose`, and `bcrypt` password hashing.
-- **👥 Member Management:** Comprehensive member profiles, registration, login, and secure email workflows.
-- **💰 Financial System:** Track tithes, offerings, campaigns, and pledges.
-- **📈 Admin Analytics:** Powerful dashboard displaying trends, demographics, financial health, and actionable ministry insights.
-- **🤖 AI Spiritual Assistant:** Integrated Google Gemini AI providing a conversational interface for spiritual guidance.
-- **📢 Communications:** Global broadcast messages, targeted SMS/email functionality, and real-time alerts.
+- ** Enterprise-Grade Security:** HttpOnly cookies, Edge-compatible JWT verification via `jose`, and `bcrypt` password hashing.
+- ** Member Management:** Comprehensive member profiles, registration, login, and secure email workflows.
+- ** Financial System:** Track tithes, offerings, campaigns, and pledges.
+- ** Admin Analytics:** Powerful dashboard displaying trends, demographics, financial health, and actionable ministry insights.
+- ** AI Spiritual Assistant:** Integrated Google Gemini AI providing a conversational interface for spiritual guidance.
+- ** Communications:** Global broadcast messages, targeted SMS/email functionality, and real-time alerts.
 
 ---
 
 <div align="center">
   <p>© 2026 Shining Ministries. All rights reserved.</p>
-  <p><i>Built with faith.</i></p>
 </div>

@@ -426,7 +426,7 @@ export default function AdminLayout({ children }) {
             )}
           </div>
 
-          <div className="hide-on-mobile" style={{ position: 'relative' }}>
+          <div className="hide-on-mobile" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '16px' }}>
             <button
               className="btn btn-icon"
               onClick={() => setShowNotifications(!showNotifications)}
