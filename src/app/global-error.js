@@ -11,7 +11,9 @@ export default function GlobalError({ error, reset }) {
 
   const adminEmail = 'smconnect.admin@gmail.com'; // Replace with admin's official gmail
   const subject = encodeURIComponent('Bug Report: Fatal Error in SM Connect');
-  const body = encodeURIComponent(`I encountered a fatal application error.\n\nError Details:\n${error.message}\n\nStack Trace:\n${error.stack}\n\nPlease investigate this issue.`);
+  const errorMessage = error?.message || (typeof error === 'string' ? error : 'Unknown fatal error occurred');
+  const errorStack = error?.stack || '';
+  const body = encodeURIComponent(`I encountered a fatal application error.\n\nError Details:\n${errorMessage}\n\nStack Trace:\n${errorStack}\n\nPlease investigate this issue.`);
   const mailtoLink = `mailto:${adminEmail}?subject=${subject}&body=${body}`;
 
   return (

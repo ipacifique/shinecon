@@ -10,7 +10,9 @@ export default function Error({ error, reset }) {
 
   const adminEmail = 'smconnect.admin@gmail.com'; // Replace with admin's official gmail
   const subject = encodeURIComponent('Bug Report: Unexpected Error in SM Connect');
-  const body = encodeURIComponent(`I encountered an unexpected error.\n\nError Details:\n${error.message}\n\nStack Trace:\n${error.stack}\n\nPlease investigate this issue.`);
+  const errorMessage = error?.message || (typeof error === 'string' ? error : 'Unknown error occurred');
+  const errorStack = error?.stack || '';
+  const body = encodeURIComponent(`I encountered an unexpected error.\n\nError Details:\n${errorMessage}\n\nStack Trace:\n${errorStack}\n\nPlease investigate this issue.`);
   const mailtoLink = `mailto:${adminEmail}?subject=${subject}&body=${body}`;
 
   return (
