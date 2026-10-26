@@ -37,7 +37,7 @@ import GlobalToasts from '@/components/GlobalToasts';
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${lato.className} ${lato.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${lato.className} ${lato.variable}`}>
       <body>
         <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <AppProvider>

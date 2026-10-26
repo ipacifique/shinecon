@@ -2,11 +2,18 @@
 import { useState, useCallback, useEffect } from 'react';
 
 export function useUI() {
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState('dark');
   const [language, setLanguage] = useState('en');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
   const [settings, setSettings] = useState({});
+
+  useEffect(() => {
+    // Ensure dark mode is active by default
+    const savedTheme = typeof window !== 'undefined' ? localStorage.getItem('theme') || 'dark' : 'dark';
+    setTheme(savedTheme);
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  }, []);
 
   const addToast = useCallback((payload, type = 'info') => {
     const id = Date.now().toString() + Math.random().toString(36).substring(2, 9);
@@ -46,8 +53,11 @@ export function useUI() {
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
-      const next = prev === 'light' ? 'dark' : 'light';
+      const next = prev === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('theme', next);
+      }
       return next;
     });
   }, []);

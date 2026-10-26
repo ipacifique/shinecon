@@ -36,7 +36,7 @@ export default function ThemeToggle() {
     return <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'rgba(255, 255, 255, 0.1)' }} />;
   }
 
-  const isDark = theme === 'dark' || (!theme && typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const isDark = theme !== 'light';
 
   return (
     <button
