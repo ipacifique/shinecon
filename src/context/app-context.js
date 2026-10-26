@@ -13,7 +13,12 @@ const fetcher = async (...args) => {
   try {
     const res = await fetch(...args);
     if (!res.ok) {
-      throw new Error('Network response was not ok');
+      if (res.status === 401 || res.status === 403) {
+        return null;
+      }
+      const error = new Error(`Request failed with status ${res.status}`);
+      error.status = res.status;
+      throw error;
     }
     const contentType = res.headers.get('content-type');
     if (contentType && contentType.includes('application/json')) {
@@ -21,7 +26,9 @@ const fetcher = async (...args) => {
     }
     return null;
   } catch (error) {
-    console.warn('Fetcher network error:', error.message);
+    if (error?.status !== 401 && error?.status !== 403) {
+      console.warn('Fetcher network error:', error.message);
+    }
     throw error;
   }
 };
@@ -36,9 +43,11 @@ export function AppProvider({ children }) {
   const commsData = useCommunications(ui.addToast);
 
   // ── Bootstrap (Load non-refactored arrays) via SWR ─────────────────
-  const { data: bootstrapData, error: bootstrapError } = useSWR('/api/bootstrap', fetcher, {
-    refreshInterval: 60000,
-  });
+  const { data: bootstrapData, error: bootstrapError } = useSWR(
+    auth.user ? '/api/bootstrap' : null,
+    fetcher,
+    { refreshInterval: 60000 }
+  );
 
   useEffect(() => {
     if (bootstrapData) {
@@ -50,12 +59,12 @@ export function AppProvider({ children }) {
       if (bootstrapData.attendance) commsData.setAttendance(bootstrapData.attendance);
       if (bootstrapData.notifications) commsData.setNotifications(bootstrapData.notifications);
     }
-    if (bootstrapError) {
+    if (bootstrapError && auth.user) {
       ui.addToast('Failed to connect to database. Running in offline/fallback mode.', 'warning');
       console.error('Failed to load database entries:', bootstrapError);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bootstrapData, bootstrapError]); // financeData and commsData intentionally omitted from deps to avoid infinite loops
+  }, [bootstrapData, bootstrapError, auth.user]); // financeData and commsData intentionally omitted from deps to avoid infinite loops
 
   // Fetch settings globally using SWR
   const { data: settingsData } = useSWR('/api/settings', fetcher, {
@@ -70,9 +79,11 @@ export function AppProvider({ children }) {
   }, [settingsData]);
 
   // Fetch Dashboard Stats globally using SWR (cached & revalidated)
-  const { data: statsData } = useSWR('/api/stats', fetcher, { 
-    refreshInterval: 60000 
-  });
+  const { data: statsData } = useSWR(
+    auth.user ? '/api/stats' : null,
+    fetcher,
+    { refreshInterval: 60000 }
+  );
 
   const stats = useMemo(
     () => ({
