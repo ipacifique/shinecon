@@ -48,7 +48,9 @@ export async function POST(request) {
             fullName,
             phone,
             memberType: type === 'diaspora' ? 'DIASPORA' : 'LOCAL',
-            employment: employment.toUpperCase(), // EMPLOYED or STUDENT
+            employment: ['student', 'member'].includes(employment?.toLowerCase())
+              ? 'STUDENT'
+              : 'EMPLOYED',
             approvalStatus: 'PENDING', // Require admin approval
           },
         },

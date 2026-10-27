@@ -212,7 +212,7 @@ export function ContributionModal({
                   </h4>
                 </div>
                 <div>
-                  <label className="input-label">Local Student</label>
+                  <label className="input-label">Local Member</label>
                   <input
                     type="number"
                     className="input"
@@ -224,7 +224,7 @@ export function ContributionModal({
                   />
                 </div>
                 <div>
-                  <label className="input-label">Local Employed</label>
+                  <label className="input-label">Local Committee</label>
                   <input
                     type="number"
                     className="input"
@@ -236,7 +236,7 @@ export function ContributionModal({
                   />
                 </div>
                 <div>
-                  <label className="input-label">Diaspora Student</label>
+                  <label className="input-label">Diaspora Member</label>
                   <input
                     type="number"
                     className="input"
@@ -251,7 +251,7 @@ export function ContributionModal({
                   />
                 </div>
                 <div>
-                  <label className="input-label">Diaspora Employed</label>
+                  <label className="input-label">Diaspora Committee</label>
                   <input
                     type="number"
                     className="input"

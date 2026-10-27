@@ -88,6 +88,8 @@ export async function GET() {
       diasporaMembers,
       studentMembers,
       employedMembers,
+      memberMembers: studentMembers,
+      committeeMembers: employedMembers,
       summaryStats: {
         avgContribution,
         attendanceRate,

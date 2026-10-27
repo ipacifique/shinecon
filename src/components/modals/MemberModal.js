@@ -124,20 +124,24 @@ export function MemberModal({
                 </select>
               </div>
               <div className="input-group">
-                <label className="input-label">Employment</label>
+                <label className="input-label">Status</label>
                 <select
                   className="select"
-                  value={editData.employment}
+                  value={
+                    editData.employment?.toLowerCase() === 'student' || editData.employment?.toLowerCase() === 'member'
+                      ? 'member'
+                      : 'committee'
+                  }
                   onChange={(e) => setEditData((p) => ({ ...p, employment: e.target.value }))}
                 >
-                  <option value="employed">Employed</option>
-                  <option value="student">Student</option>
+                  <option value="committee">Committee</option>
+                  <option value="member">Member</option>
                 </select>
               </div>
             </div>
             {modal === 'edit' && (
               <div className="input-group">
-                <label className="input-label">Status</label>
+                <label className="input-label">Approval Status</label>
                 <select
                   className="select"
                   value={editData.status}

@@ -34,7 +34,12 @@ export async function GET() {
         phone: u.profile?.phone || '',
         photo: u.profile?.photoUrl || null,
         type: u.profile?.memberType?.toLowerCase() || 'local',
-        employment: u.profile?.employment?.toLowerCase() || 'employed',
+        employment:
+          u.profile?.employment === 'STUDENT' ||
+          u.profile?.employment?.toLowerCase() === 'student' ||
+          u.profile?.employment?.toLowerCase() === 'member'
+            ? 'member'
+            : 'committee',
         status: u.profile?.approvalStatus?.toLowerCase() || 'pending',
         joinedDate: u.profile?.joinedDate
           ? new Date(u.profile.joinedDate).toISOString().split('T')[0]

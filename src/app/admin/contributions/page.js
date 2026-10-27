@@ -371,13 +371,13 @@ export default function AdminContributionsPage() {
                   <div
                     style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}
                   >
-                    <span style={{ color: 'var(--text-tertiary)' }}>Local (Student/Emp)</span>
+                    <span style={{ color: 'var(--text-tertiary)' }}>Local (Member/Committee)</span>
                     <span style={{ fontWeight: 600 }}>
                       {ct.localStudent} / {ct.localEmployed} {ct.currency}
                     </span>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ color: 'var(--text-tertiary)' }}>Diaspora (Student/Emp)</span>
+                    <span style={{ color: 'var(--text-tertiary)' }}>Diaspora (Member/Committee)</span>
                     <span style={{ fontWeight: 600 }}>
                       {ct.diasporaStudent} / {ct.diasporaEmployed} {ct.currency}
                     </span>

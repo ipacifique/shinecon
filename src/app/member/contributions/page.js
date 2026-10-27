@@ -14,7 +14,7 @@ export default function ContributionsPage() {
 
   const myContributions = contributions.filter((c) => c.memberId === (user?.id || '1'));
   const isLocal = user?.type !== 'diaspora';
-  const isStudent = user?.employment === 'student';
+  const isStudent = user?.employment === 'student' || user?.employment === 'member';
 
   const getAmount = (ct) => {
     if (ct.isCampaign || (!ct.localStudent && ct.localStudent !== 0)) return 0;
@@ -185,7 +185,7 @@ export default function ContributionsPage() {
                     marginTop: 4,
                   }}
                 >
-                  {isLocal ? 'Local' : 'Diaspora'} • {isStudent ? 'Student' : 'Employed'}
+                  {isLocal ? 'Local' : 'Diaspora'} • {isStudent ? 'Member' : 'Committee'}
                 </p>
               </div>
 

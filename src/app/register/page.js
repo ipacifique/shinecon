@@ -14,7 +14,7 @@ export default function RegisterPage() {
     email: '',
     phone: '',
     type: 'local',
-    employment: 'employed',
+    employment: 'member',
     password: '',
     confirmPassword: '',
     agreeTerms: false,
@@ -204,8 +204,8 @@ export default function RegisterPage() {
                     value={form.employment}
                     onChange={(e) => update('employment', e.target.value)}
                   >
-                    <option value="employed">Employed</option>
-                    <option value="student">Student</option>
+                    <option value="member">Member</option>
+                    <option value="committee">Committee</option>
                   </select>
                 </div>
               </div>

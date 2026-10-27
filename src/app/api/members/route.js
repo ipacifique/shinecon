@@ -63,7 +63,12 @@ export async function GET(request) {
       phone: u.profile?.phone || '',
       photo: u.profile?.photoUrl || null,
       type: u.profile?.memberType?.toLowerCase() || 'local',
-      employment: u.profile?.employment?.toLowerCase() || 'employed',
+      employment:
+        u.profile?.employment === 'STUDENT' ||
+        u.profile?.employment?.toLowerCase() === 'student' ||
+        u.profile?.employment?.toLowerCase() === 'member'
+          ? 'member'
+          : 'committee',
       status: u.profile?.approvalStatus?.toLowerCase() || 'pending',
       joinedDate: u.profile?.joinedDate
         ? new Date(u.profile.joinedDate).toISOString().split('T')[0]
@@ -117,7 +122,9 @@ export async function POST(request) {
             fullName: data.name,
             phone: data.phone,
             memberType: (data.type || 'local').toUpperCase(),
-            employment: (data.employment || 'employed').toUpperCase(),
+            employment: ['student', 'member'].includes(data.employment?.toLowerCase())
+              ? 'STUDENT'
+              : 'EMPLOYED',
             approvalStatus: 'PENDING',
           },
         },
@@ -140,7 +147,12 @@ export async function POST(request) {
       email: user.email,
       phone: user.profile.phone,
       type: user.profile.memberType.toLowerCase(),
-      employment: user.profile.employment.toLowerCase(),
+      employment:
+        user.profile.employment === 'STUDENT' ||
+        user.profile.employment?.toLowerCase() === 'student' ||
+        user.profile.employment?.toLowerCase() === 'member'
+          ? 'member'
+          : 'committee',
       status: user.profile.approvalStatus.toLowerCase(),
       joinedDate: new Date().toISOString().split('T')[0],
     });
@@ -158,7 +170,10 @@ export async function PUT(request) {
     if (data.name) updateData.fullName = data.name;
     if (data.phone) updateData.phone = data.phone;
     if (data.type) updateData.memberType = data.type.toUpperCase();
-    if (data.employment) updateData.employment = data.employment.toUpperCase();
+    if (data.employment)
+      updateData.employment = ['student', 'member'].includes(data.employment?.toLowerCase())
+        ? 'STUDENT'
+        : 'EMPLOYED';
     if (data.status) updateData.approvalStatus = data.status.toUpperCase();
 
     const profile = await prisma.memberProfile.update({
@@ -173,7 +188,12 @@ export async function PUT(request) {
       email: profile.user.email,
       phone: profile.phone,
       type: profile.memberType.toLowerCase(),
-      employment: profile.employment.toLowerCase(),
+      employment:
+        profile.employment === 'STUDENT' ||
+        profile.employment?.toLowerCase() === 'student' ||
+        profile.employment?.toLowerCase() === 'member'
+          ? 'member'
+          : 'committee',
       status: profile.approvalStatus.toLowerCase(),
     });
   } catch (error) {

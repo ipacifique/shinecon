@@ -175,7 +175,9 @@ export default function ProfilePage() {
             {user?.type === 'diaspora' ? 'Diaspora' : 'Local'}
           </span>
           <span className="badge badge-blue">
-            {user?.employment === 'student' ? 'Student' : 'Employed'}
+            {(user?.employment?.toLowerCase() === 'student' || user?.employment?.toLowerCase() === 'member')
+              ? 'Member'
+              : 'Committee'}
           </span>
         </div>
       </div>

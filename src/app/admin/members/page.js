@@ -11,7 +11,7 @@ const EMPTY_MEMBER = {
   email: '',
   phone: '',
   type: 'local',
-  employment: 'employed',
+  employment: 'member',
 };
 
 export default function AdminMembersPage() {
@@ -148,7 +148,9 @@ export default function AdminMembersPage() {
                     <div>
                       <p style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>{m.name}</p>
                       <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-tertiary)' }}>
-                        {m.employment}
+                        {(m.employment?.toLowerCase() === 'student' || m.employment?.toLowerCase() === 'member')
+                          ? 'Member'
+                          : 'Committee'}
                       </p>
                     </div>
                   </div>
